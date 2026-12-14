@@ -7,7 +7,7 @@
 .shell>header,.guide-page>.guide{animation:lab-enter .32s ease-out both}
 .brand-title img{animation:lab-logo-in .4s ease-out both}
 #homeScreen:not([hidden]),#practiceScreen:not([hidden]){animation:lab-enter .3s ease-out both}
-#homeScreen:not([hidden]) .level-card{animation:lab-enter .32s ease-out both}
+#homeScreen:not([hidden]) .level-card{animation:lab-enter .32s ease-out backwards}
 #homeScreen:not([hidden]) .level-card:nth-child(4n+2){animation-delay:35ms}
 #homeScreen:not([hidden]) .level-card:nth-child(4n+3){animation-delay:70ms}
 #homeScreen:not([hidden]) .level-card:nth-child(4n+4){animation-delay:105ms}
