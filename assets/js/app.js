@@ -36,7 +36,34 @@ function openNano(){let d=document.createElement('div');d.id='nanoOverlay';d.set
 
 function referenceFor(s){let rows=refs.flatMap(g=>g.rows).filter(r=>r[0]===s||r[0].startsWith(s+' '));return rows.length?rows.map(r=>r[0]+' — '+r[1]).join('\n'):'No hay una página de ayuda simulada para esta orden.'}
 function el(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}function btn(text,fn,cls=''){let e=el('button',cls,text);e.onclick=fn;return e}
-function renderLevels(){advanceUnlock();const root=$('levels');root.replaceChildren();let next=levels.findIndex((_,i)=>i<=unlocked&&!levelDone(i));if(next<0)next=unlocked;levels.forEach((l,i)=>{const n=doneCount(i),done=levelDone(i),locked=i>unlocked;const b=btn('',()=>selectLevel(i),'level level-card'+(done?' done':'')+(locked?' locked':i===next?' available':''));b.disabled=locked;b.append(el('span','num',done?'✓':String(i+1).padStart(2,'0')));b.append(el('span','level-state',locked?'🔒 Bloqueado':done?'✓ Completado':n?'En progreso':'Disponible'));b.append(el('span','leveltext',l.title),el('span','level-description',l.desc));const bar=el('span','track');const fill=el('span','');fill.style.width=(100*n/l.tasks.length)+'%';bar.append(fill);b.append(bar,el('span','level-meta',n+' / '+l.tasks.length+' misiones'));root.append(b)});const n=levels.reduce((sum,_,i)=>sum+doneCount(i),0);$('progressText').textContent=n+' / '+total+' misiones';$('progressBar').style.width=(n/total*100)+'%';$('continueBtn').textContent=n===total?'Repasar niveles →':(n?'Continuar nivel ':'Empezar nivel ')+(next+1)+' →';$('continueBtn').onclick=()=>selectLevel(next)}
+function renderLevels(){
+  advanceUnlock();
+  const root=$('levels');
+  root.replaceChildren();
+  let next=levels.findIndex((_,i)=>i<=unlocked&&!levelDone(i));
+  if(next<0)next=unlocked;
+  levels.forEach((l,i)=>{
+    const n=doneCount(i), done=levelDone(i), locked=i>unlocked;
+    const b=btn('',()=>selectLevel(i),'level level-card'+(done?' done':'')+(locked?' locked':i===next?' available':''));
+    b.disabled=locked;
+    b.setAttribute('aria-label','Nivel '+(i+1)+': '+l.title+'. '+(locked?'Bloqueado':done?'Completado':'Disponible')+'. '+n+' de '+l.tasks.length+' misiones');
+    const top=el('span','card-top');
+    top.append(el('span','num',String(i+1).padStart(2,'0')),el('span','level-state',locked?'🔒 Bloqueado':done?'✓ Completado':n?'En progreso':'Disponible'));
+    const title=el('span','leveltext',l.title);
+    const description=el('span','level-description',l.desc);
+    const progress=el('span','card-progress');
+    progress.append(el('span','level-meta',n+' / '+l.tasks.length+' misiones'),el('span','level-percent',Math.round(100*n/l.tasks.length)+'%'));
+    const bar=el('span','track');const fill=el('span','');fill.style.width=(100*n/l.tasks.length)+'%';bar.append(fill);
+    const action=el('span','card-action',locked?'Completa el nivel anterior':done?'Repasar nivel →':n?'Continuar nivel →':'Empezar nivel →');
+    b.append(top,title,description,progress,bar,action);
+    root.append(b);
+  });
+  const n=levels.reduce((sum,_,i)=>sum+doneCount(i),0);
+  $('progressText').textContent=n+' / '+total+' misiones';
+  $('progressBar').style.width=(n/total*100)+'%';
+  $('continueBtn').textContent=n===total?'Repasar niveles →':(n?'Continuar nivel ':'Empezar nivel ')+(next+1)+' →';
+  $('continueBtn').onclick=()=>selectLevel(next);
+}
 function selectLevel(i){if(i<0||i>=levels.length||i>unlocked)return;const wasFree=freeMode;homeMode=false;freeMode=false;if(i!==level||wasFree){level=i;resetMachine()}task=levels[level].tasks.findIndex((_,t)=>!completed[key(level,t)]);if(task<0)task=0;feedback='';seen=false;hintShown=false;render();window.scrollTo(0,0);$('cmd').focus()}
 function selectTask(i){task=i;feedback='';seen=false;hintShown=false;renderTasks();$('cmd').focus()}
 function nextTask(){if(task<levels[level].tasks.length-1){selectTask(task+1);return}const pending=levels[level].tasks.findIndex((_,i)=>!completed[key(level,i)]);if(pending>=0){selectTask(pending);return}if(level<levels.length-1)selectLevel(level+1);else showHome()}

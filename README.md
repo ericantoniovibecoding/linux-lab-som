@@ -18,7 +18,7 @@ Laboratorio interactivo de terminal Linux para practicar la UT4 de Sistemas Oper
 
 - Sitio previsto de GitHub Pages: https://ericantoniovibecoding.github.io/linux-lab-som/ (disponible cuando se active Pages).
 - Descarga el repositorio y abre `index.html` en un navegador moderno. También puedes iniciar un servidor local con `python -m http.server 8000` y abrir http://localhost:8000.
-- En la pantalla de inicio, selecciona el nivel disponible o pulsa **Continuar nivel**. Completa todas las misiones para desbloquear el siguiente nivel. La terminal y las tareas se muestran sin barra lateral de niveles. Pulsa **Inicio** para repasar los niveles ya desbloqueados. La [guía de comandos](guia.html) se abre en una pestaña independiente, con búsqueda, filtros por categoría y copia al portapapeles. Puedes consultarla durante los simulacros sin perder la misión abierta. El modo libre no modifica los resultados de las misiones.
+- En la pantalla de inicio, organizada en tarjetas adaptables (V6.1), selecciona el nivel disponible o pulsa **Continuar nivel**. Completa todas las misiones para desbloquear el siguiente nivel. La terminal y las tareas se muestran sin barra lateral de niveles. Pulsa **Inicio** para repasar los niveles ya desbloqueados. La [guía de comandos](guia.html) se abre en una pestaña independiente, con búsqueda, filtros por categoría y copia al portapapeles. Puedes consultarla durante los simulacros sin perder la misión abierta. El modo libre no modifica los resultados de las misiones.
 
 ## Características
 
@@ -30,6 +30,7 @@ Laboratorio interactivo de terminal Linux para practicar la UT4 de Sistemas Oper
 index.html             Interfaz del simulador
 guia.html              Guía de comandos independiente
 assets/css/styles.css  Tema y diseño adaptable
+assets/css/level-cards.css  Cuadrícula de tarjetas de niveles
 assets/js/missions.js  Niveles, misiones y guía
 assets/js/app.js       Motor y controles
 assets/js/guide.js     Búsqueda, filtros y copia de comandos
@@ -56,7 +57,7 @@ python tests/smoke.py
 
 La prueba recorre las 156 misiones de los 24 niveles y verifica validación, controles, búsqueda, historial, autocompletado, modo libre, reinicio y restauración del progreso con un almacenamiento de prueba. Comprueba el diseño a 390, 768 y 1440 píxeles y genera capturas reales en `tests/captura.png` y `tests/inicio.png`. También comprueba el desbloqueo de los 24 niveles y la navegación entre inicio y práctica. No ejecuta órdenes reales del sistema.
 
-Resultado local: **156/156 misiones verificadas, 0 errores JavaScript**. La prueba usa Chromium; Firefox y Safari quedan pendientes de comprobar.
+Resultado de la V6: **156/156 misiones verificadas, 0 errores JavaScript**. V6.1 añade comprobaciones de la cuadrícula a cuatro resoluciones; ejecución pendiente. La prueba usa Chromium; Firefox y Safari quedan pendientes de comprobar.
 
 ## Créditos
 

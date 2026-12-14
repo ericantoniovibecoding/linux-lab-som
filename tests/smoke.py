@@ -9,9 +9,10 @@ import json
 
 def inline_page(name, scripts):
     html = (ROOT / name).read_text(encoding='utf-8')
-    html = html.replace('<link rel="stylesheet" href="assets/css/styles.css">', '<style>'+ (ROOT/'assets/css/styles.css').read_text(encoding='utf-8') + '</style>')
+    import re
+    html = re.sub(r'<link rel="stylesheet" href="(assets/css/[^"?]+)(?:\?[^"]*)?">', lambda m: '<style>'+ (ROOT/m.group(1)).read_text(encoding='utf-8') + '</style>', html)
     for script in scripts:
-        html = html.replace(f'<script src="assets/js/{script}.js"></script>', '<script>'+ (ROOT/f'assets/js/{script}.js').read_text(encoding='utf-8')+'</script>')
+        html = re.sub(r'<script src="assets/js/'+script+r'\.js(?:\?[^"]*)?"></script>', lambda m: '<script>'+ (ROOT/f'assets/js/{script}.js').read_text(encoding='utf-8')+'</script>', html)
     return html
 
 HTML = inline_page('index.html', ('missions', 'app'))
@@ -63,6 +64,13 @@ with sync_playwright() as p:
     assert page.locator('#homeScreen').is_visible()
     assert not page.locator('#practiceScreen').is_visible()
     assert page.locator('.level-card:disabled').count() == 23
+    assert page.locator('.level-card').count() == 24
+    assert page.locator('#levels').evaluate("(el) => getComputedStyle(el).display") == 'grid'
+    for width, columns in ((390,1),(768,2),(1024,3),(1440,4)):
+        page.set_viewport_size({'width':width,'height':1000})
+        assert page.locator('#levels').evaluate("(el) => getComputedStyle(el).gridTemplateColumns.split(' ').length") == columns
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+    page.set_viewport_size({'width':1440,'height':1000})
     page.evaluate('selectLevel(1)')
     assert page.locator('#homeScreen').is_visible()
     page.locator('#continueBtn').click()
