@@ -20,7 +20,9 @@ Laboratorio interactivo de terminal Linux para practicar la UT4 de Sistemas Oper
 
 - Sitio previsto de GitHub Pages: https://ericantoniovibecoding.github.io/linux-lab-som/ (disponible cuando se active Pages).
 - Descarga el repositorio y abre `index.html` en un navegador moderno. También puedes iniciar un servidor local con `python -m http.server 8000` y abrir http://localhost:8000.
-- En la pantalla de inicio, organizada en tarjetas adaptables (V6.1), selecciona el nivel disponible o pulsa **Continuar nivel**. Completa todas las misiones para desbloquear el siguiente nivel. La terminal y las tareas se muestran sin barra lateral de niveles. Pulsa **Inicio** para repasar los niveles ya desbloqueados. La [guía de comandos](guia.html) se abre en una pestaña independiente, con búsqueda, filtros por categoría y copia al portapapeles. Puedes consultarla durante los simulacros sin perder la misión abierta. El modo libre no modifica los resultados de las misiones.
+- En la pantalla de inicio, organizada en tarjetas adaptables, selecciona el nivel disponible o pulsa **Continuar nivel**. Completa todas las misiones para desbloquear el siguiente nivel. La terminal y las tareas se muestran sin barra lateral de niveles. Pulsa **Inicio** para repasar los niveles ya desbloqueados. La [guía de comandos](guia.html) se abre en una pestaña independiente, con búsqueda, filtros por categoría y copia al portapapeles. Puedes consultarla durante los simulacros sin perder la misión abierta. El modo libre no modifica los resultados de las misiones.
+
+- La bienvenida cambia automáticamente según el progreso. En móviles, usa la navegación inferior, las vistas Terminal/Misiones y las teclas táctiles. En tablets horizontales, la terminal y las tareas se muestran juntas. El manifiesto y el service worker permiten instalación y uso sin conexión en navegadores compatibles, después de una primera carga correcta por HTTPS.
 
 ## Características
 

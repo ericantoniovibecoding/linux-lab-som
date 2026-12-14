@@ -1,0 +1,19 @@
+{
+  "name": "Linux Lab – SOM",
+  "short_name": "Linux Lab",
+  "description": "Practica Linux con 24 niveles y 156 misiones simuladas.",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0e1728",
+  "theme_color": "#0e1728",
+  "icons": [
+    {
+      "src": "assets/img/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

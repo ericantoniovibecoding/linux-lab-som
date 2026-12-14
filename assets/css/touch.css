@@ -1,0 +1,81 @@
+/* Touch layout and welcome. Desktop cards and split practice remain unchanged. */
+.touch-nav,.touch-practice,.touch-keys{display:none}
+.welcome-dialog{width:min(480px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto;margin:auto;padding:0;border:1px solid #465b76;border-radius:22px;background:#172339;color:var(--text);box-shadow:0 24px 80px #0008}
+.welcome-dialog[open]{animation:lab-dialog-in .3s ease-out both}
+.welcome-dialog::backdrop{background:#080e1ce6;backdrop-filter:blur(5px)}
+.welcome-content{text-align:center;padding:clamp(20px,5vw,36px);display:grid;gap:12px}
+.welcome-content img{margin:0 auto 2px;animation:lab-logo-in .4s ease-out both}
+.welcome-content h2{font-size:clamp(23px,5vw,32px);line-height:1.2;margin:0}
+.welcome-content p{margin:0;line-height:1.55}
+.welcome-next{padding:10px;border:1px solid var(--line);border-radius:10px;background:#111e30;color:var(--text);font-weight:650}
+.welcome-progress{text-align:left;padding:10px 0}
+.welcome-progress-label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px}
+.welcome-content button{min-height:44px}
+.welcome-content .welcome-local{font-size:11px}
+.touch-menu-actions{display:grid;gap:10px}
+.touch-menu-actions button{min-height:44px}
+@media (max-width:1180px){
+  .touch-keys{display:flex;gap:6px;flex-wrap:wrap;padding:9px 0}
+  .touch-keys button{min-height:38px;flex:1 0 auto;padding:5px 9px;font:600 13px ui-monospace,monospace}
+  .practice-layout .termcontent{height:clamp(230px,48vh,480px)}
+}
+@media (max-width:850px){
+  .touch-practice{display:grid;gap:10px;margin-bottom:12px}
+  .touch-current{padding:12px;min-width:0}
+  .touch-current h2{font-size:16px;margin:6px 0 8px;overflow-wrap:anywhere}
+  .touch-mission-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .touch-mission-heading .tag{font-size:11px}
+  .touch-mission-heading .small{white-space:nowrap}
+  .touch-mission-actions{display:flex;gap:8px;margin-top:8px}
+  .touch-mission-actions button{padding:6px 12px;min-height:36px;font-size:13px}
+  .touch-mission-actions button[hidden]{display:none}
+  .touch-tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;gap:4px;background:#121e30;border:1px solid var(--line);border-radius:12px}
+  .touch-tabs button{min-height:42px;border-color:transparent;background:transparent}
+  .touch-tabs button[aria-pressed=true]{background:#2b4662;color:#d9f4ff;border-color:#587fa4;font-weight:700}
+  #practiceScreen[data-pane=terminal] #tasks,#practiceScreen[data-pane=missions] #terminalPane{display:none}
+  .layout.practice-layout{display:grid;grid-template-columns:minmax(0,1fr)}
+  .practice-layout .terminal{min-height:0}
+  .practice-layout .termcontent{height:clamp(170px,calc(var(--visible-height,100dvh) - 370px),460px);font-size:14px;padding:12px}
+  .inputline input{font-size:16px}
+  .termbottom>.small{display:none}
+  .term-actions{width:100%;display:flex;gap:8px}
+  .term-actions button{flex:1;min-height:44px;font-size:13px}
+  .touch-keys button{min-height:36px;font-size:13px}
+  .touch-nav{position:fixed;z-index:4;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:#121e30f7;border-top:1px solid var(--line);padding:6px 6px calc(7px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 22px #0004}
+  .touch-nav button,.touch-nav a{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;min-width:0;min-height:46px;background:transparent;border:0;border-radius:9px;text-decoration:none;color:var(--muted);padding:4px 1px;font-size:10px;line-height:1.2}
+  .touch-nav [aria-current=page]{background:#243c56;color:#94d8ff}
+  .shell:has(.touch-nav){padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+  #quickGuide{display:none}
+  .shell:has(.touch-nav)>header .headright{display:none}
+  .shell:has(.touch-nav)>header{margin-bottom:12px}
+  .shell:has(.touch-nav)>header>div:first-child>p{font-size:12px;line-height:1.4;margin-top:7px}
+  .keyboard-open .touch-nav{display:none}
+  .keyboard-open .shell:has(.touch-nav){padding-bottom:12px}
+  .keyboard-open .practice-layout .termcontent{height:clamp(130px,calc(var(--visible-height,100dvh) - 190px),300px)}
+  .keyboard-open .touch-current{display:none}
+  .keyboard-open .shell:has(.touch-nav)>header{display:none}
+}
+@media (min-width:650px) and (max-width:1180px){#homeScreen #levels{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:649px){
+  #homeScreen #levels{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  #levels .level-card{min-height:176px;padding:11px;gap:7px;border-radius:12px}
+  #levels .level-card.available{padding:10px}
+  #levels .level-card .num{width:29px;height:29px;min-width:29px;font-size:13px;border-radius:8px}
+  #levels .level-state{font-size:10px;line-height:1.2;overflow-wrap:anywhere}
+  #levels .leveltext{font-size:14px;line-height:1.25}
+  #levels .level-description{display:none}
+  #levels .card-progress{margin-top:auto;gap:4px}
+  #levels .level-meta,#levels .level-percent{font-size:10px}
+  #levels .card-action{font-size:11px;padding:7px 3px;min-height:30px}
+  #homeScreen .home-intro{margin:17px 0 12px;gap:10px}
+  #homeScreen .home-intro h2{font-size:24px}
+  #homeScreen .home-intro p{font-size:13px}
+  .home-intro #continueBtn{min-height:44px}
+  .stats .stat span{font-size:11px}
+  .stats .stat strong{font-size:19px}
+  .guide-page .guide-filters input,.guide-page .guide-filters select{font-size:16px;min-height:44px}
+  .guide-page .copy-command{min-height:40px}
+}
+@media (max-width:340px){#levels .level-percent{display:none}.touch-nav button,.touch-nav a{font-size:9px}}
+@media (hover:none){#levels .level-card:not(:disabled):hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.welcome-dialog[open],.welcome-content img{animation:none!important}}

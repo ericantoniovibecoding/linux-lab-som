@@ -15,7 +15,7 @@ def inline_page(name, scripts):
         html = re.sub(r'<script src="assets/js/'+script+r'\.js(?:\?[^"]*)?"></script>', lambda m: '<script>'+ (ROOT/f'assets/js/{script}.js').read_text(encoding='utf-8')+'</script>', html)
     return html
 
-HTML = inline_page('index.html', ('missions', 'app', 'about'))
+HTML = inline_page('index.html', ('missions', 'app', 'about', 'touch'))
 GUIDE = inline_page('guia.html', ('missions', 'guide', 'about'))
 
 def load(page, saved=None):
@@ -61,6 +61,9 @@ with sync_playwright() as p:
     page.on('dialog', lambda d: d.accept())
     load(page)
     page.wait_for_selector('.level-card')
+    assert page.locator('#welcomeDialog').is_visible()
+    assert page.locator('#welcomeTitle').inner_text() == '¡Bienvenido a Linux Lab!'
+    page.locator('#welcomeBrowse').click()
     # Credits are accessible on demand, without altering saved progress.
     assert not page.locator('#aboutDialog').is_visible()
     page.locator('#aboutBtn').click()
@@ -77,7 +80,7 @@ with sync_playwright() as p:
     assert page.locator('.level-card:disabled').count() == 23
     assert page.locator('.level-card').count() == 24
     assert page.locator('#levels').evaluate("(el) => getComputedStyle(el).display") == 'grid'
-    for width, columns in ((390,1),(768,2),(1024,3),(1440,4)):
+    for width, columns in ((390,2),(768,3),(1024,3),(1440,4)):
         page.set_viewport_size({'width':width,'height':1000})
         assert page.locator('#levels').evaluate("(el) => getComputedStyle(el).gridTemplateColumns.split(' ').length") == columns
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
@@ -175,6 +178,8 @@ with sync_playwright() as p:
     page.on('pageerror',lambda error: errors.append(str(error)))
     page.on('dialog',lambda d:d.accept())
     load(page,saved)
+    assert page.locator('#welcomeTitle').inner_text() == '¡Has completado Linux Lab!'
+    page.locator('#welcomeBrowse').click()
     assert page.locator('#statDone').inner_text()=='156 / 156'
     assert page.locator('#homeScreen').is_visible()
     assert page.locator('.level-card:disabled').count() == 0
@@ -215,6 +220,30 @@ with sync_playwright() as p:
         page.set_viewport_size({'width':width,'height':1000})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),f'Inicio: desbordamiento a {width}px'
     page.screenshot(path=str(ROOT/'tests'/'inicio.png'),animations='disabled')
+    # Mobile touch controls and returning-user welcome.
+    mobile = browser.new_page(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,reduced_motion='reduce')
+    mobile.on('pageerror', lambda error: errors.append(str(error)))
+    load(mobile, {'som-linuxlab-v1': json.dumps({'0:0': True})})
+    assert mobile.locator('#welcomeTitle').inner_text() == '¡Bienvenido de nuevo!'
+    mobile.locator('#welcomeStart').click()
+    assert mobile.locator('#practiceScreen').is_visible()
+    assert mobile.locator('#touchMission').inner_text() == levels[0]['tasks'][1][0]
+    assert mobile.locator('#terminalPane').is_visible()
+    assert not mobile.locator('#tasks').is_visible()
+    mobile.locator('#missionsTab').click()
+    assert mobile.locator('#tasks').is_visible()
+    assert not mobile.locator('#terminalPane').is_visible()
+    mobile.locator('#terminalTab').click()
+    mobile.locator('#cmd').fill('whoam')
+    mobile.locator('#touchKeys button[data-key="Tab"]').click()
+    assert mobile.locator('#cmd').input_value().strip() == 'whoami'
+    mobile.locator('#cmd').fill('')
+    mobile.locator('#touchKeys button[data-key="$"]').click()
+    assert mobile.locator('#cmd').input_value() == '$'
+    mobile.locator('#touchHome').click()
+    assert mobile.locator('#homeScreen').is_visible()
+    assert mobile.locator('#statDone').inner_text() == '1 / 156'
+    mobile.close()
     assert not errors, errors
     print('156/156 misiones, persistencia, botones, teclado, modo libre, reset, diseño adaptable: OK. 0 errores JavaScript.')
     browser.close()
