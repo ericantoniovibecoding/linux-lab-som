@@ -59,6 +59,15 @@ with sync_playwright() as p:
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.on('dialog', lambda d: d.accept())
     load(page)
+    page.wait_for_selector('.level-card')
+    assert page.locator('#homeScreen').is_visible()
+    assert not page.locator('#practiceScreen').is_visible()
+    assert page.locator('.level-card:disabled').count() == 23
+    page.evaluate('selectLevel(1)')
+    assert page.locator('#homeScreen').is_visible()
+    page.locator('#continueBtn').click()
+    assert page.locator('#practiceScreen').is_visible()
+    assert not page.locator('#levels').is_visible()
     page.wait_for_selector('.mission')
     levels = page.evaluate('levels.map(l => ({title:l.title,tasks:l.tasks}))')
     assert len(levels) == 24 and sum(len(l['tasks']) for l in levels)==156
@@ -69,6 +78,8 @@ with sync_playwright() as p:
     run(page, 'whoami')
     assert page.locator('#statDone').inner_text() == '0 / 156'
     page.locator('#freeBtn').click()
+    assert page.locator('#homeScreen').is_visible()
+    page.locator('#continueBtn').click()
     # Exercise controls, Tab and history, hints and searchable guide.
     page.locator('#cmd').fill('whoam')
     page.locator('#cmd').press('Tab')
@@ -109,7 +120,10 @@ with sync_playwright() as p:
     assert page.locator('#statDone').inner_text() == '0 / 156'
     count=0
     for li, lvl in enumerate(levels):
-        page.locator('.level').nth(li).evaluate('el=>el.click()')
+        assert page.evaluate('level') == li
+        assert page.locator('#practiceScreen').is_visible()
+        if li < 23:
+            assert page.locator('.level-card').nth(li+1).is_disabled()
         for ti, t in enumerate(lvl['tasks']):
             page.locator('.missiontitle').nth(ti).evaluate('el=>el.click()')
             kind=t[4] if len(t)>4 else None
@@ -124,17 +138,23 @@ with sync_playwright() as p:
             leave_pager(page)
             assert page.locator('.mission').nth(ti).evaluate("el=>el.classList.contains('completed')"),f'{li+1}.{ti+1}: {t[0]} ({t[2]})'
             count+=1
-        print(f'{li+1:02d}: {lvl["title"]} — {len(lvl["tasks"])} OK')
+        assert page.locator('#nextLevelBtn').is_visible()
+        if li < 23:
+            assert page.locator('.level-card').nth(li+1).is_enabled()
+        print(f'{li+1:02d}: {lvl["title"]} — {len(lvl["tasks"])} OK', flush=True)
+        page.locator('#nextLevelBtn').click()
     assert count==156 and page.locator('#statDone').inner_text()=='156 / 156'
     assert page.locator('#statLevels').inner_text()=='24 / 24'
     # Persistence, individual reset, completion animation and responsive layout.
-    saved = page.evaluate("({'som-linuxlab-v1': localStorage.getItem('som-linuxlab-v1')})")
+    saved = page.evaluate("({'som-linuxlab-v1': localStorage.getItem('som-linuxlab-v1'), 'som-linuxlab-unlocked-v6': localStorage.getItem('som-linuxlab-unlocked-v6')})")
     page.close()
     page=browser.new_page(viewport={'width':1440,'height':1000},reduced_motion='reduce')
     page.on('pageerror',lambda error: errors.append(str(error)))
     page.on('dialog',lambda d:d.accept())
     load(page,saved)
     assert page.locator('#statDone').inner_text()=='156 / 156'
+    assert page.locator('#homeScreen').is_visible()
+    assert page.locator('.level-card:disabled').count() == 0
     page.locator('.level').first.click()
     page.get_by_role('button',name='Reiniciar este nivel').click()
     assert page.locator('#statDone').inner_text()=='150 / 156'
@@ -148,12 +168,16 @@ with sync_playwright() as p:
     # All reset clears previous levels. Test GRUB application before saving.
     page.locator('#resetAll').click()
     assert page.locator('#statDone').inner_text()=='0 / 156'
-    page.locator('.level').nth(7).click()
+    assert page.locator('.level-card:disabled').count() == 23
+    page.locator('#continueBtn').click()
+    # The GRUB command cannot award a task before the required settings are saved.
+    page.evaluate('level=7; resetMachine(); render()')
     run(page,'sudo update-grub')
     assert not page.locator('.mission').nth(2).evaluate("el=>el.classList.contains('completed')")
     run(page,'nano /etc/default/grub')
     assert not page.locator('#nanoOverlay').count()
     page.locator('#resetAll').click()
+    page.locator('#continueBtn').click()
     run(page,'whoami');run(page,'cat /etc/hostname');run(page,'pwd')
     page.locator('.missiontitle').nth(3).click()
     page.evaluate('window.scrollTo(0,0)')
@@ -161,6 +185,13 @@ with sync_playwright() as p:
     for width in (390,768,1440):
         page.set_viewport_size({'width':width,'height':1000})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),f'Desbordamiento a {width}px'
+    page.locator('#homeBtn').click()
+    assert page.locator('#homeScreen').is_visible()
+    assert page.locator('.level-card:disabled').count() == 23
+    for width in (390,768,1440):
+        page.set_viewport_size({'width':width,'height':1000})
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),f'Inicio: desbordamiento a {width}px'
+    page.screenshot(path=str(ROOT/'tests'/'inicio.png'),animations='disabled')
     assert not errors, errors
     print('156/156 misiones, persistencia, botones, teclado, modo libre, reset, diseño adaptable: OK. 0 errores JavaScript.')
     browser.close()

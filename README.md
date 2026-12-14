@@ -18,11 +18,11 @@ Laboratorio interactivo de terminal Linux para practicar la UT4 de Sistemas Oper
 
 - Sitio previsto de GitHub Pages: https://ericantoniovibecoding.github.io/linux-lab-som/ (disponible cuando se active Pages).
 - Descarga el repositorio y abre `index.html` en un navegador moderno. También puedes iniciar un servidor local con `python -m http.server 8000` y abrir http://localhost:8000.
-- Selecciona un nivel, ejecuta las órdenes en la terminal y observa los ticks verdes. La [guía de comandos](guia.html) se abre en una pestaña independiente, con búsqueda, filtros por categoría y copia al portapapeles. Puedes consultarla durante los simulacros sin perder la misión abierta. El modo libre no modifica los resultados de las misiones.
+- En la pantalla de inicio, selecciona el nivel disponible o pulsa **Continuar nivel**. Completa todas las misiones para desbloquear el siguiente nivel. La terminal y las tareas se muestran sin barra lateral de niveles. Pulsa **Inicio** para repasar los niveles ya desbloqueados. La [guía de comandos](guia.html) se abre en una pestaña independiente, con búsqueda, filtros por categoría y copia al portapapeles. Puedes consultarla durante los simulacros sin perder la misión abierta. El modo libre no modifica los resultados de las misiones.
 
 ## Características
 
-24 niveles, 156 misiones, simulacros de examen, terminal ficticia, validación automática, pistas y soluciones, guía buscable, autocompletado con Tab, historial con flechas, estadísticas y progreso local. Las operaciones de paquetes, red, GRUB y archivos son simuladas. El progreso se guarda únicamente en el navegador; no se recopilan datos ni se solicitan contraseñas reales.
+24 niveles con desbloqueo progresivo y pantalla de inicio, 156 misiones, simulacros de examen, terminal ficticia, validación automática, pistas y soluciones, guía buscable, autocompletado con Tab, historial con flechas, estadísticas y progreso local. Las operaciones de paquetes, red, GRUB y archivos son simuladas. El progreso se guarda únicamente en el navegador; no se recopilan datos ni se solicitan contraseñas reales.
 
 ## Estructura
 
@@ -42,7 +42,7 @@ LICENSE.md             Licencias y atribución
 
 ![Linux Lab V5: panel de misiones y terminal simulada](docs/captura.webp)
 
-Captura real de la aplicación durante las pruebas en Chromium (miniatura). Puedes generar una imagen a tamaño completo ejecutando la prueba de regresión.
+Captura histórica de la V5 durante las pruebas en Chromium (miniatura). Puedes generar una imagen a tamaño completo ejecutando la prueba de regresión.
 
 ## Pruebas
 
@@ -54,7 +54,7 @@ python -m playwright install chromium
 python tests/smoke.py
 ```
 
-La prueba recorre las 156 misiones de los 24 niveles y verifica validación, controles, búsqueda, historial, autocompletado, modo libre, reinicio y restauración del progreso con un almacenamiento de prueba. Comprueba el diseño a 390, 768 y 1440 píxeles y genera una captura real en `tests/captura.png`. No ejecuta órdenes reales del sistema.
+La prueba recorre las 156 misiones de los 24 niveles y verifica validación, controles, búsqueda, historial, autocompletado, modo libre, reinicio y restauración del progreso con un almacenamiento de prueba. Comprueba el diseño a 390, 768 y 1440 píxeles y genera capturas reales en `tests/captura.png` y `tests/inicio.png`. También comprueba el desbloqueo de los 24 niveles y la navegación entre inicio y práctica. No ejecuta órdenes reales del sistema.
 
 Resultado local: **156/156 misiones verificadas, 0 errores JavaScript**. La prueba usa Chromium; Firefox y Safari quedan pendientes de comprobar.
 
