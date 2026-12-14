@@ -36,6 +36,20 @@ README.md              Documentación
 LICENSE.md             Licencias y atribución
 ```
 
+## Pruebas
+
+Para ejecutar la batería de regresión en Chromium (requiere Python y Playwright, solo para desarrollo):
+
+```bash
+python -m pip install playwright
+python -m playwright install chromium
+python tests/smoke.py
+```
+
+La prueba recorre las 156 misiones de los 24 niveles y verifica validación, controles, búsqueda, historial, autocompletado, modo libre, reinicio y restauración del progreso con un almacenamiento de prueba. Comprueba el diseño a 390, 768 y 1440 píxeles y genera una captura real en `tests/captura.png`. No ejecuta órdenes reales del sistema.
+
+Resultado local: **156/156 misiones verificadas, 0 errores JavaScript**. La prueba usa Chromium; Firefox y Safari quedan pendientes de comprobar.
+
 ## Créditos
 
 - Raúl Ibáñez ([perfil](https://github.com/raulibanez)): autor del [material docente original](https://github.com/raulibanez/sistemas-operativos-monopuesto) y de su [sitio educativo](https://raulibanez.github.io/sistemas-operativos-monopuesto/).
