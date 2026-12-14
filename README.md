@@ -66,7 +66,7 @@ Resultado de la V6: **156/156 misiones verificadas, 0 errores JavaScript**. V6.1
 - Raúl Ibáñez ([perfil](https://github.com/raulibanez)): autor del [material docente original](https://github.com/raulibanez/sistemas-operativos-monopuesto) y de su [sitio educativo](https://raulibanez.github.io/sistemas-operativos-monopuesto/).
 - Linux Lab – SOM: simulación independiente desarrollada a partir de la V4, con misiones de práctica propias, reorganización de código y mejoras de interfaz y validación. No es una copia del motor original.
 
-Los materiales educativos adaptados se atribuyen al autor y se distribuyen bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). El repositorio original diferencia los materiales de su software, que cuenta con licencia MIT. Consulta [LICENSE.md](LICENSE.md) para más detalles.
+Los materiales educativos adaptados se atribuyen al autor y se distribuyen bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). El repositorio original diferencia los materiales de su software, que cuenta con licencia MIT. Consulta [LICENSE.md](LICENSE.md) para más detalles.
 
 ## Publicación
 

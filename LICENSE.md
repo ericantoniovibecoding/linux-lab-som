@@ -2,7 +2,7 @@
 
 ## Material educativo
 
-Los contenidos didácticos adaptados y las misiones inspiradas en la UT4 se distribuyen bajo [Creative Commons Reconocimiento-CompartirIgual 4.0 Internacional (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/).
+Los contenidos didácticos adaptados y las misiones inspiradas en la UT4 se distribuyen bajo [Creative Commons Reconocimiento-CompartirIgual 4.0 Internacional (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/deed.es).
 
 - Autor del material original: **Raúl Ibáñez** ([perfil](https://github.com/raulibanez)).
 - Fuente: [Sistemas Operativos Monopuesto (0222)](https://github.com/raulibanez/sistemas-operativos-monopuesto) · [material docente en la web](https://raulibanez.github.io/sistemas-operativos-monopuesto/).
