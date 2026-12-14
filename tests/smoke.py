@@ -63,6 +63,13 @@ with sync_playwright() as p:
     page.wait_for_selector('.level-card')
     assert page.locator('#welcomeDialog').is_visible()
     assert page.locator('#welcomeTitle').inner_text() == '¡Bienvenido a Linux Lab!'
+    for width,height in ((390,844),(844,390),(768,1024),(1440,1000)):
+        page.set_viewport_size({'width':width,'height':height})
+        bounds=page.locator('#welcomeDialog').bounding_box()
+        assert abs(bounds['x'])<=1 and abs(bounds['y'])<=1
+        assert abs(bounds['width']-width)<=1 and abs(bounds['height']-height)<=1
+        assert page.locator('#welcomeDialog').evaluate('(el) => el.scrollWidth <= el.clientWidth+1')
+    page.set_viewport_size({'width':1440,'height':1000})
     page.locator('#welcomeBrowse').click()
     # Credits are accessible on demand, without altering saved progress.
     assert not page.locator('#aboutDialog').is_visible()

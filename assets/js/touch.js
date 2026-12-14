@@ -95,6 +95,8 @@
     get('welcomeStart').onclick=()=>{welcome.close();if(all)showHome();else get('continueBtn').click()};
     get('welcomeBrowse').onclick=()=>{welcome.close();get('homeTitle').focus({preventScroll:true})};
     welcome.showModal();
+    welcome.scrollTop=0;
   }
+  welcome.addEventListener('cancel',event=>{event.preventDefault();get('welcomeBrowse').click()});
   showWelcome();
 })();

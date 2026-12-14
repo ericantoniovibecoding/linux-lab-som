@@ -1,17 +1,24 @@
 /* Touch layout and welcome. Desktop cards and split practice remain unchanged. */
 .touch-nav,.touch-practice,.touch-keys{display:none}
-.welcome-dialog{width:min(480px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto;margin:auto;padding:0;border:1px solid #465b76;border-radius:22px;background:#172339;color:var(--text);box-shadow:0 24px 80px #0008}
-.welcome-dialog[open]{animation:lab-dialog-in .3s ease-out both}
-.welcome-dialog::backdrop{background:#080e1ce6;backdrop-filter:blur(5px)}
-.welcome-content{text-align:center;padding:clamp(20px,5vw,36px);display:grid;gap:12px}
-.welcome-content img{margin:0 auto 2px;animation:lab-logo-in .4s ease-out both}
-.welcome-content h2{font-size:clamp(23px,5vw,32px);line-height:1.2;margin:0}
-.welcome-content p{margin:0;line-height:1.55}
-.welcome-next{padding:10px;border:1px solid var(--line);border-radius:10px;background:#111e30;color:var(--text);font-weight:650}
-.welcome-progress{text-align:left;padding:10px 0}
-.welcome-progress-label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px}
-.welcome-content button{min-height:44px}
-.welcome-content .welcome-local{font-size:11px}
+/* Bienvenida de pantalla completa, sin mostrar el laboratorio detrás. */
+@keyframes welcome-page-in{from{opacity:0}to{opacity:1}}
+@keyframes welcome-body-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.welcome-dialog{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:auto;overscroll-behavior:contain;color:var(--text);background:radial-gradient(ellipse at 50% 12%,#203d56 0%,#142238 35%,#0e1728 76%);box-shadow:none}
+.welcome-dialog[open]{display:flex;flex-direction:column;animation:welcome-page-in .2s ease-out both}
+.welcome-dialog::backdrop{background:#0e1728}
+body:has(.welcome-dialog[open]){overflow:hidden}
+.welcome-content{width:min(100%,560px);margin:auto;flex-shrink:0;text-align:center;padding:calc(clamp(24px,6vh,60px) + env(safe-area-inset-top,0px)) clamp(20px,5vw,36px) calc(clamp(24px,6vh,60px) + env(safe-area-inset-bottom,0px));display:grid;gap:16px;animation:welcome-body-in .38s ease-out both}
+.welcome-content img{width:clamp(72px,12vw,108px);height:auto;margin:0 auto 6px;animation:lab-logo-in .4s ease-out both}
+.welcome-content h2{font-size:clamp(27px,5vw,46px);line-height:1.13;margin:0;text-wrap:balance}
+.welcome-content p{margin:0;line-height:1.6;font-size:clamp(14px,2.4vw,16px)}
+.welcome-next{padding:14px;border:1px solid var(--line);border-radius:12px;background:#111e30;color:var(--text);font-weight:650}
+.welcome-progress{text-align:left;padding:8px 0}
+.welcome-progress-label{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}
+.welcome-content .track{height:8px}
+.welcome-content button{min-height:48px;border-radius:12px}
+.welcome-content .welcome-local{font-size:12px;margin-top:8px}
+@media(max-height:500px){.welcome-content{gap:9px;padding-top:18px;padding-bottom:18px}.welcome-content img{width:52px}.welcome-content h2{font-size:25px}.welcome-content button{min-height:42px}}
+@media(prefers-reduced-motion:reduce){.welcome-content{animation:none!important}}
 .touch-menu-actions{display:grid;gap:10px}
 .touch-menu-actions button{min-height:44px}
 @media (max-width:1180px){
