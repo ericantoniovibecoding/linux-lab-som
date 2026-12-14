@@ -1,0 +1,48 @@
+# Linux Lab – SOM 🐧
+
+![HTML5](https://img.shields.io/badge/HTML5-estático-e34f26?logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-responsive-1572b6?logo=css3)
+![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-f7df1e?logo=javascript&logoColor=black)
+![Misiones](https://img.shields.io/badge/misiones-156-22c55e)
+![Licencia del material](https://img.shields.io/badge/material-CC%20BY--SA%204.0-7258b5)
+
+Laboratorio interactivo de terminal Linux para practicar la UT4 de Sistemas Operativos Monopuesto (0222). El objetivo es aprender a buscar y utilizar órdenes, no memorizarlas. No requiere Ubuntu, acceso a una consola real, cuentas ni servidor de aplicaciones.
+
+> **Aviso de uso educativo**
+>
+> Este proyecto no oficial ha sido desarrollado exclusivamente con fines educativos y de estudio personal, como herramienta complementaria para practicar los contenidos del módulo de Sistemas Operativos Monopuesto (SOM) y preparar sus exámenes.
+>
+> Está inspirado en los materiales y ejercicios originales de Raúl Ibáñez. No pretende sustituir el material docente ni atribuirse su autoría. No existe afiliación oficial con el proyecto original.
+
+## Uso
+
+- Sitio previsto de GitHub Pages: https://ericantoniovibecoding.github.io/linux-lab-som/ (disponible cuando se active Pages).
+- Descarga el repositorio y abre `index.html` en un navegador moderno. También puedes iniciar un servidor local con `python -m http.server 8000` y abrir http://localhost:8000.
+- Selecciona un nivel, ejecuta las órdenes en la terminal y observa los ticks verdes. Puedes consultar la guía, incluso durante los simulacros. El modo libre no modifica los resultados de las misiones.
+
+## Características
+
+24 niveles, 156 misiones, simulacros de examen, terminal ficticia, validación automática, pistas y soluciones, guía buscable, autocompletado con Tab, historial con flechas, estadísticas y progreso local. Las operaciones de paquetes, red, GRUB y archivos son simuladas. El progreso se guarda únicamente en el navegador; no se recopilan datos ni se solicitan contraseñas reales.
+
+## Estructura
+
+```text
+index.html             Interfaz
+assets/css/styles.css  Tema y diseño adaptable
+assets/js/missions.js  Niveles, misiones y guía
+assets/js/app.js       Motor y controles
+tests/                Pruebas de regresión
+README.md              Documentación
+LICENSE.md             Licencias y atribución
+```
+
+## Créditos
+
+- Raúl Ibáñez ([perfil](https://github.com/raulibanez)): autor del [material docente original](https://github.com/raulibanez/sistemas-operativos-monopuesto) y de su [sitio educativo](https://raulibanez.github.io/sistemas-operativos-monopuesto/).
+- Linux Lab – SOM: simulación independiente desarrollada a partir de la V4, con misiones de práctica propias, reorganización de código y mejoras de interfaz y validación. No es una copia del motor original.
+
+Los materiales educativos adaptados se atribuyen al autor y se distribuyen bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). El repositorio original diferencia los materiales de su software, que cuenta con licencia MIT. Consulta [LICENSE.md](LICENSE.md) para más detalles.
+
+## Publicación
+
+En **Settings → Pages**, elige **Deploy from a branch**, rama `main` y carpeta `/ (root)`, y pulsa Save. No es necesario compilar ni instalar dependencias para usar la aplicación.
