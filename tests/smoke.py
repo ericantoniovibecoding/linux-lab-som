@@ -4,13 +4,18 @@ import os
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-# Load local resources in the browser without network access. The sandboxed
-# browser has an opaque origin; emulate the Storage interface for this test.
+# Inline project assets for offline browser tests. External navigation is not required.
 import json
-HTML = (ROOT / 'index.html').read_text(encoding='utf-8')
-HTML = HTML.replace('<link rel="stylesheet" href="assets/css/styles.css">', '<style>'+ (ROOT/'assets/css/styles.css').read_text(encoding='utf-8') + '</style>')
-for name in ('missions','app'):
-    HTML=HTML.replace(f'<script src="assets/js/{name}.js"></script>', '<script>'+ (ROOT/f'assets/js/{name}.js').read_text(encoding='utf-8')+'</script>')
+
+def inline_page(name, scripts):
+    html = (ROOT / name).read_text(encoding='utf-8')
+    html = html.replace('<link rel="stylesheet" href="assets/css/styles.css">', '<style>'+ (ROOT/'assets/css/styles.css').read_text(encoding='utf-8') + '</style>')
+    for script in scripts:
+        html = html.replace(f'<script src="assets/js/{script}.js"></script>', '<script>'+ (ROOT/f'assets/js/{script}.js').read_text(encoding='utf-8')+'</script>')
+    return html
+
+HTML = inline_page('index.html', ('missions', 'app'))
+GUIDE = inline_page('guia.html', ('missions', 'guide'))
 
 def load(page, saved=None):
     storage = '<script>Object.defineProperty(window,"localStorage",{value:(()=>{const data='+json.dumps(saved or {})+';return {getItem:k=>data[k]??null,setItem:(k,v)=>data[k]=String(v),removeItem:k=>delete data[k]}})()});</script>'
@@ -73,16 +78,35 @@ with sync_playwright() as p:
     page.get_by_role('button',name='Ocultar pista',exact=True).click()
     page.get_by_role('button',name='Ver orden',exact=True).click()
     assert page.locator('#cmd').input_value()=='whoami'
-    page.locator('#guideBtn').click()
-    page.locator('#search').fill('nucleo')
-    assert page.locator('.ref').count()>0
-    page.locator('#search').fill('zzyyxx')
-    assert page.locator('.ref').count()==0
-    page.locator('#search').fill('whoami')
-    page.locator('.ref').first.click()
-    assert page.locator('#cmd').input_value()=='whoami'
-    page.locator('#search').fill('')
-    page.locator('#backTerminal').click()
+    # Verify both links request a separate tab and the guide runs independently.
+    for selector in ('#guideBtn', '#quickGuide'):
+        link = page.locator(selector)
+        assert link.get_attribute('href') == 'guia.html'
+        assert link.get_attribute('target') == '_blank'
+        assert 'noopener' in link.get_attribute('rel').split()
+    guide = page.context.new_page()
+    guide.on('pageerror', lambda error: errors.append(str(error)))
+    clipboard = '<script>Object.defineProperty(navigator,"clipboard",{value:{writeText:async text=>{window.copiedCommand=text}}});</script>'
+    guide.set_content(GUIDE.replace('</head>',clipboard+'</head>',1))
+    guide.wait_for_selector('.ref')
+    guide.locator('#search').fill('nucleo')
+    assert guide.locator('.ref').count()>0
+    guide.locator('#search').fill('zzyyxx')
+    assert guide.locator('.ref').count()==0
+    guide.locator('#search').fill('whoami')
+    guide.get_by_role('button', name='Copiar whoami', exact=True).first.click()
+    assert guide.locator('#copyStatus').inner_text() == 'Copiado: whoami'
+    assert guide.evaluate('window.copiedCommand') == 'whoami'
+    guide.locator('#clearSearch').click()
+    guide.locator('#category').select_option('Navegación')
+    assert guide.locator('.ref').count() == 8
+    for width in (390, 768, 1440):
+        guide.set_viewport_size({'width':width,'height':1000})
+        assert guide.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+    guide.close()
+    page.bring_to_front()
+    assert page.locator('#cmd').input_value() == 'whoami'
+    assert page.locator('#statDone').inner_text() == '0 / 156'
     count=0
     for li, lvl in enumerate(levels):
         page.locator('.level').nth(li).evaluate('el=>el.click()')

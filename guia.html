@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guía de comandos · Linux Lab SOM</title>
+  <meta name="description" content="Consulta rápida de los comandos de Linux Lab SOM UT4">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <main class="shell guide-page">
+    <header>
+      <div>
+        <div class="eyebrow">SOM · UT4 · Consulta rápida</div>
+        <h1>Guía de comandos</h1>
+        <p>Busca una orden o su significado y cópiala para usarla en la terminal simulada.</p>
+        <p class="small">Vuelve a la pestaña del simulador para continuar: tu misión y la terminal se mantienen abiertas.</p>
+      </div>
+      <a class="guide-link" href="index.html">Abrir Linux Lab</a>
+    </header>
+    <section class="panel guide" aria-label="Buscador de comandos">
+      <div class="guidehead guide-filters">
+        <label for="search">Buscar comando o significado</label>
+        <input type="search" class="search" id="search" placeholder="Ej. archivos ocultos, núcleo, fecha…" autocomplete="off">
+        <label for="category">Categoría</label>
+        <select id="category"><option value="">Todas las categorías</option></select>
+        <button id="clearSearch" type="button">Limpiar filtros</button>
+      </div>
+      <p class="small" id="resultCount" role="status" aria-live="polite"></p>
+      <div class="refs" id="refs"></div>
+      <p id="copyStatus" class="small" role="status" aria-live="polite"></p>
+    </section>
+    <footer><strong>Proyecto no oficial de estudio personal.</strong> Inspirado en el material de <a href="https://github.com/raulibanez">Raúl Ibáñez</a> · <a href="https://github.com/raulibanez/sistemas-operativos-monopuesto">Repositorio original</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0 (material educativo)</a>.</footer>
+  </main>
+  <script src="assets/js/missions.js"></script>
+  <script src="assets/js/guide.js"></script>
+</body>
+</html>

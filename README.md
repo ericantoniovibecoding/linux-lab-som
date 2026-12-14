@@ -18,7 +18,7 @@ Laboratorio interactivo de terminal Linux para practicar la UT4 de Sistemas Oper
 
 - Sitio previsto de GitHub Pages: https://ericantoniovibecoding.github.io/linux-lab-som/ (disponible cuando se active Pages).
 - Descarga el repositorio y abre `index.html` en un navegador moderno. También puedes iniciar un servidor local con `python -m http.server 8000` y abrir http://localhost:8000.
-- Selecciona un nivel, ejecuta las órdenes en la terminal y observa los ticks verdes. Puedes consultar la guía, incluso durante los simulacros. El modo libre no modifica los resultados de las misiones.
+- Selecciona un nivel, ejecuta las órdenes en la terminal y observa los ticks verdes. La [guía de comandos](guia.html) se abre en una pestaña independiente, con búsqueda, filtros por categoría y copia al portapapeles. Puedes consultarla durante los simulacros sin perder la misión abierta. El modo libre no modifica los resultados de las misiones.
 
 ## Características
 
@@ -27,10 +27,12 @@ Laboratorio interactivo de terminal Linux para practicar la UT4 de Sistemas Oper
 ## Estructura
 
 ```text
-index.html             Interfaz
+index.html             Interfaz del simulador
+guia.html              Guía de comandos independiente
 assets/css/styles.css  Tema y diseño adaptable
 assets/js/missions.js  Niveles, misiones y guía
 assets/js/app.js       Motor y controles
+assets/js/guide.js     Búsqueda, filtros y copia de comandos
 tests/                Pruebas de regresión
 README.md              Documentación
 LICENSE.md             Licencias y atribución
