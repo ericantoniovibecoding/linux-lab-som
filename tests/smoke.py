@@ -15,7 +15,7 @@ def inline_page(name, scripts):
         html = re.sub(r'<script src="assets/js/'+script+r'\.js(?:\?[^"]*)?"></script>', lambda m: '<script>'+ (ROOT/f'assets/js/{script}.js').read_text(encoding='utf-8')+'</script>', html)
     return html
 
-HTML = inline_page('index.html', ('missions', 'app', 'about', 'touch', 'button-glow'))
+HTML = inline_page('index.html', ('missions', 'app', 'about', 'touch', 'fullscreen', 'button-glow'))
 GUIDE = inline_page('guia.html', ('missions', 'guide', 'about', 'button-glow'))
 
 def load(page, saved=None):
@@ -98,6 +98,20 @@ with sync_playwright() as p:
     assert page.locator('#practiceScreen').is_visible()
     assert not page.locator('#levels').is_visible()
     page.wait_for_selector('.mission')
+    # Fullscreen fallback is deterministic in a headless browser.
+    page.evaluate("Object.defineProperty(document, 'fullscreenEnabled', {value: false, configurable: true})")
+    page.locator('#cmd').fill('whoami')
+    page.locator('#fullscreenBtn').click()
+    assert page.locator('#fullscreenBtn').get_attribute('aria-pressed') == 'true'
+    assert page.locator('#cmd').input_value() == 'whoami'
+    assert not page.locator('#tasks').is_visible()
+    assert page.locator('#terminalPane').bounding_box()['height'] >= 999
+    page.locator('#cmd').press('Escape')
+    assert page.locator('#fullscreenBtn').get_attribute('aria-pressed') == 'false'
+    assert page.locator('#tasks').is_visible()
+    assert page.locator('#cmd').input_value() == 'whoami'
+    page.locator('#cmd').fill('')
+
     levels = page.evaluate('levels.map(l => ({title:l.title,tasks:l.tasks}))')
     assert len(levels) == 24 and sum(len(l['tasks']) for l in levels)==156
     # Invalid commands should not complete a mission.
@@ -241,6 +255,19 @@ with sync_playwright() as p:
     assert mobile.locator('#tasks').is_visible()
     assert not mobile.locator('#terminalPane').is_visible()
     mobile.locator('#terminalTab').click()
+    mobile.evaluate("Object.defineProperty(document, 'fullscreenEnabled', {value: false, configurable: true})")
+    mobile.locator('#fullscreenBtn').click()
+    assert mobile.locator('#fullscreenBtn').get_attribute('aria-pressed') == 'true'
+    assert mobile.locator('#touchKeys').is_visible()
+    assert mobile.locator('#runBtn').is_visible()
+    assert not mobile.locator('#touchNav').is_visible()
+    assert mobile.locator('#terminalPane').bounding_box()['height'] >= 843
+    mobile.locator('#cmd').fill('whoam')
+    mobile.locator('#touchKeys button[data-key="Tab"]').click()
+    assert mobile.locator('#cmd').input_value().strip() == 'whoami'
+    mobile.locator('#fullscreenBtn').click()
+    assert mobile.locator('#fullscreenBtn').get_attribute('aria-pressed') == 'false'
+    assert mobile.locator('#touchNav').is_visible()
     mobile.locator('#cmd').fill('whoam')
     mobile.locator('#touchKeys button[data-key="Tab"]').click()
     assert mobile.locator('#cmd').input_value().strip() == 'whoami'
