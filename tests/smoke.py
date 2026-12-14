@@ -84,7 +84,7 @@ with sync_playwright() as p:
         assert link.get_attribute('href') == 'guia.html'
         assert link.get_attribute('target') == '_blank'
         assert 'noopener' in link.get_attribute('rel').split()
-    guide = page.context.new_page()
+    guide = browser.new_page(viewport={'width': 1440, 'height': 1000},reduced_motion='reduce')
     guide.on('pageerror', lambda error: errors.append(str(error)))
     clipboard = '<script>Object.defineProperty(navigator,"clipboard",{value:{writeText:async text=>{window.copiedCommand=text}}});</script>'
     guide.set_content(GUIDE.replace('</head>',clipboard+'</head>',1))
