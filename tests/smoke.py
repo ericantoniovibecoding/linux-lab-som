@@ -15,8 +15,8 @@ def inline_page(name, scripts):
         html = re.sub(r'<script src="assets/js/'+script+r'\.js(?:\?[^"]*)?"></script>', lambda m: '<script>'+ (ROOT/f'assets/js/{script}.js').read_text(encoding='utf-8')+'</script>', html)
     return html
 
-HTML = inline_page('index.html', ('missions', 'app', 'about', 'touch'))
-GUIDE = inline_page('guia.html', ('missions', 'guide', 'about'))
+HTML = inline_page('index.html', ('missions', 'app', 'about', 'touch', 'button-glow'))
+GUIDE = inline_page('guia.html', ('missions', 'guide', 'about', 'button-glow'))
 
 def load(page, saved=None):
     storage = '<script>Object.defineProperty(window,"localStorage",{value:(()=>{const data='+json.dumps(saved or {})+';return {getItem:k=>data[k]??null,setItem:(k,v)=>data[k]=String(v),removeItem:k=>delete data[k]}})()});</script>'

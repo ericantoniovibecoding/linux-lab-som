@@ -85,3 +85,18 @@ h2,h3{font-weight:650;letter-spacing:-.015em}
 #levels .level-card:not(:disabled),button:not(:disabled),.guide-link{transition:background .15s,border-color .15s,color .15s}
 @media(max-height:500px){.welcome-content{gap:8px}.welcome-content img{width:52px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Borde luminoso Ubuntu: respuesta visual al pulsar, sin retrasar acciones. */
+@keyframes ubuntu-button-glow {
+  0%,100% { box-shadow:0 0 0 0 #e9542000; }
+  40% { box-shadow:0 0 0 1px #ffcfb7,0 0 13px 2px #e9542088,inset 0 0 10px #e9542033; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  :is(button:not(:disabled),a.guide-link,.touch-nav a).button-glow {
+    animation:ubuntu-button-glow .4s ease-out both !important;
+  }
+}
+:is(button:not(:disabled),a.guide-link,.touch-nav a):active {
+  outline:1px solid var(--accent);
+  outline-offset:1px;
+}
