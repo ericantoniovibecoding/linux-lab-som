@@ -1,4 +1,6 @@
-# Linux Lab – SOM 🐧
+# Linux Lab – SOM
+
+<img src="assets/img/logo.svg" alt="Logotipo de Linux Lab" width="72" height="72">
 
 ![HTML5](https://img.shields.io/badge/HTML5-estático-e34f26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-responsive-1572b6?logo=css3)
