@@ -36,6 +36,12 @@ README.md              Documentación
 LICENSE.md             Licencias y atribución
 ```
 
+## Captura de pantalla
+
+![Linux Lab V5: panel de misiones y terminal simulada](docs/captura.webp)
+
+Captura real de la aplicación durante las pruebas en Chromium (miniatura). Puedes generar una imagen a tamaño completo ejecutando la prueba de regresión.
+
 ## Pruebas
 
 Para ejecutar la batería de regresión en Chromium (requiere Python y Playwright, solo para desarrollo):
