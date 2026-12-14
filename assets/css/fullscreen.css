@@ -49,3 +49,44 @@ body.terminal-fullscreen #termcontent {
   .termbar-actions button { min-height: 38px; }
   #fullscreenBtn { font-size: 11px; }
 }
+
+/* Misión visible dentro de la vista ampliada, sin volver al panel lateral. */
+.fullscreen-mission {
+  flex: none;
+  min-width: 0;
+  max-height: 45%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--orange);
+  border-radius: var(--radius);
+  padding: 9px 12px;
+  margin-bottom: 8px;
+}
+.fullscreen-mission-meta,
+.fullscreen-mission-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+}
+.fullscreen-mission-meta { margin-bottom: 4px; }
+.fullscreen-mission-main h2 {
+  flex: 1 1 220px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: clamp(14px, 2vw, 18px);
+  line-height: 1.35;
+  margin: 0;
+}
+.fullscreen-mission-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.fullscreen-mission-actions button { padding: 5px 9px; font-size: 13px; min-height: 36px; }
+.fullscreen-mission .track { margin-top: 6px; height: 4px; }
+#fullscreenHintText { margin: 6px 0 0; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .fullscreen-mission { padding: 7px 9px; }
+  .fullscreen-mission-actions button { min-height: 40px; }
+  body.terminal-fullscreen #fullscreenBtn span { display: none; }
+}

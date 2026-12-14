@@ -105,10 +105,17 @@ with sync_playwright() as p:
     assert page.locator('#fullscreenBtn').get_attribute('aria-pressed') == 'true'
     assert page.locator('#cmd').input_value() == 'whoami'
     assert not page.locator('#tasks').is_visible()
+    assert page.locator('#fullscreenMission').is_visible()
+    assert page.locator('#fullscreenMissionTitle').inner_text() == 'Averigua tu nombre de usuario.'
+    page.locator('#fullscreenHint').click()
+    assert page.locator('#fullscreenHintText').is_visible()
+    page.locator('#fullscreenHint').click()
+    assert not page.locator('#fullscreenHintText').is_visible()
     assert page.locator('#terminalPane').bounding_box()['height'] >= 999
     page.locator('#cmd').press('Escape')
     assert page.locator('#fullscreenBtn').get_attribute('aria-pressed') == 'false'
     assert page.locator('#tasks').is_visible()
+    assert not page.locator('#fullscreenMission').is_visible()
     assert page.locator('#cmd').input_value() == 'whoami'
     page.locator('#cmd').fill('')
 
@@ -259,6 +266,12 @@ with sync_playwright() as p:
     mobile.locator('#fullscreenBtn').click()
     assert mobile.locator('#fullscreenBtn').get_attribute('aria-pressed') == 'true'
     assert mobile.locator('#touchKeys').is_visible()
+    assert mobile.locator('#fullscreenMissionTitle').inner_text() == levels[0]['tasks'][1][0]
+    run(mobile, 'cat /etc/hostname')
+    mobile.locator('#fullscreenNext').wait_for(state='visible')
+    assert mobile.locator('#fullscreenCount').inner_text().startswith('2 / ')
+    mobile.locator('#fullscreenNext').click()
+    assert mobile.locator('#fullscreenMissionTitle').inner_text() == levels[0]['tasks'][2][0]
     assert mobile.locator('#runBtn').is_visible()
     assert not mobile.locator('#touchNav').is_visible()
     assert mobile.locator('#terminalPane').bounding_box()['height'] >= 843
@@ -276,7 +289,7 @@ with sync_playwright() as p:
     assert mobile.locator('#cmd').input_value() == '$'
     mobile.locator('#touchHome').click()
     assert mobile.locator('#homeScreen').is_visible()
-    assert mobile.locator('#statDone').inner_text() == '1 / 156'
+    assert mobile.locator('#statDone').inner_text() == '2 / 156'
     mobile.close()
     assert not errors, errors
     print('156/156 misiones, persistencia, botones, teclado, modo libre, reset, diseño adaptable: OK. 0 errores JavaScript.')
