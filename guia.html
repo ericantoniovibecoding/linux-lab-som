@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg?v=ubuntu1"><link rel="stylesheet" href="assets/css/brand.css">
 <link rel="stylesheet" href="assets/css/motion.css?v=1">
-<link rel="stylesheet" href="assets/css/touch.css?v=2"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#201b24"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="stylesheet" href="assets/css/ubuntu.css?v=2"></head>
+<link rel="stylesheet" href="assets/css/touch.css?v=2"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#201b24"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="stylesheet" href="assets/css/ubuntu.css?v=2"><style>.connection-notice{margin:0 0 14px;padding:10px 14px;border:1px solid #79586c;border-left:3px solid #e95420;border-radius:6px;background:#302932;color:#f6f1f3;font-size:13px}.connection-notice[hidden]{display:none}</style></head>
 <body>
   <main class="shell guide-page">
     <header>
@@ -19,7 +19,7 @@
         <p class="small">Vuelve a la pestaña del simulador para continuar: tu misión y la terminal se mantienen abiertas.</p>
       </div>
       <a class="guide-link" href="index.html">Abrir Linux Lab</a>
-    </header>
+    </header><p id="connectionNotice" class="connection-notice" role="status" hidden><strong>Modo sin conexión.</strong> Puedes seguir practicando con el contenido guardado. Tu progreso se almacena en este navegador.</p>
     <section class="panel guide" aria-label="Buscador de comandos">
       <div class="guidehead guide-filters">
         <label for="search">Buscar comando o significado</label>
@@ -55,5 +55,5 @@
   <script src="assets/js/missions.js"></script>
   <script src="assets/js/guide.js"></script>
 <script src="assets/js/about.js?v=1"></script>
-<script src="assets/js/install.js?v=1"></script><script src="assets/js/button-glow.js?v=1"></script></body>
+<script src="assets/js/install.js?v=1"></script><script src="assets/js/button-glow.js?v=1"></script><script src="assets/js/connection.js?v=1"></script></body>
 </html>
