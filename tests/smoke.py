@@ -15,8 +15,8 @@ def inline_page(name, scripts):
         html = re.sub(r'<script src="assets/js/'+script+r'\.js(?:\?[^"]*)?"></script>', lambda m: '<script>'+ (ROOT/f'assets/js/{script}.js').read_text(encoding='utf-8')+'</script>', html)
     return html
 
-HTML = inline_page('index.html', ('missions', 'app'))
-GUIDE = inline_page('guia.html', ('missions', 'guide'))
+HTML = inline_page('index.html', ('missions', 'app', 'about'))
+GUIDE = inline_page('guia.html', ('missions', 'guide', 'about'))
 
 def load(page, saved=None):
     storage = '<script>Object.defineProperty(window,"localStorage",{value:(()=>{const data='+json.dumps(saved or {})+';return {getItem:k=>data[k]??null,setItem:(k,v)=>data[k]=String(v),removeItem:k=>delete data[k]}})()});</script>'
@@ -61,6 +61,17 @@ with sync_playwright() as p:
     page.on('dialog', lambda d: d.accept())
     load(page)
     page.wait_for_selector('.level-card')
+    # Credits are accessible on demand, without altering saved progress.
+    assert not page.locator('#aboutDialog').is_visible()
+    page.locator('#aboutBtn').click()
+    assert page.locator('#aboutDialog').is_visible()
+    assert 'Proyecto no oficial de estudio personal.' in page.locator('#aboutDialog').inner_text()
+    assert page.locator('#aboutDialog a').count() == 4
+    page.keyboard.press('Escape')
+    assert not page.locator('#aboutDialog').is_visible()
+    page.locator('#aboutBtn').click()
+    page.locator('#aboutAccept').click()
+    assert not page.locator('#aboutDialog').is_visible()
     assert page.locator('#homeScreen').is_visible()
     assert not page.locator('#practiceScreen').is_visible()
     assert page.locator('.level-card:disabled').count() == 23
@@ -108,6 +119,10 @@ with sync_playwright() as p:
     clipboard = '<script>Object.defineProperty(navigator,"clipboard",{value:{writeText:async text=>{window.copiedCommand=text}}});</script>'
     guide.set_content(GUIDE.replace('</head>',clipboard+'</head>',1))
     guide.wait_for_selector('.ref')
+    guide.locator('#aboutBtn').click()
+    assert guide.locator('#aboutDialog').is_visible()
+    guide.locator('#aboutClose').click()
+    assert not guide.locator('#aboutDialog').is_visible()
     guide.locator('#search').fill('nucleo')
     assert guide.locator('.ref').count()>0
     guide.locator('#search').fill('zzyyxx')
