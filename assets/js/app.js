@@ -48,7 +48,12 @@ function renderLevels(){
     b.disabled=locked;
     b.setAttribute('aria-label','Nivel '+(i+1)+': '+l.title+'. '+(locked?'Bloqueado':done?'Completado':'Disponible')+'. '+n+' de '+l.tasks.length+' misiones');
     const top=el('span','card-top');
-    top.append(el('span','num',String(i+1).padStart(2,'0')),el('span','level-state',locked?'🔒 Bloqueado':done?'✓ Completado':n?'En progreso':'Disponible'));
+    const status=el('span','level-state');
+    const ns='http://www.w3.org/2000/svg', icon=document.createElementNS(ns,'svg');
+    icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('fill','none');icon.setAttribute('stroke','currentColor');icon.setAttribute('stroke-width','2');icon.setAttribute('stroke-linecap','round');icon.setAttribute('stroke-linejoin','round');icon.setAttribute('aria-hidden','true');
+    const shape=document.createElementNS(ns,'path');shape.setAttribute('d',locked?'M6 11h12v10H6z M8 11V7a4 4 0 0 1 8 0v4':done?'m5 12 4 4L19 6':'m9 6 6 6-6 6');icon.append(shape);
+    status.append(icon,document.createTextNode(locked?'Bloqueado':done?'Completado':n?'En progreso':'Disponible'));
+    top.append(el('span','num',String(i+1).padStart(2,'0')),status);
     const title=el('span','leveltext',l.title);
     const description=el('span','level-description',l.desc);
     const progress=el('span','card-progress');

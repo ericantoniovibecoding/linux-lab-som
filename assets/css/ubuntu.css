@@ -1,0 +1,87 @@
+/* Identidad propia inspirada en Ubuntu. El motor y la distribución no cambian. */
+:root{--bg:#201b24;--panel:#302932;--line:#534953;--text:#f6f1f3;--muted:#c9bec6;--accent:#ffac8c;--green:#a4d5a2;--amber:#f5ce83;--terminal:#300a24;--surface:#29232c;--control:#3c333e;--hover:#4a3e48;--orange:#e95420;--action:#b83d12;--radius:6px}
+body{background:var(--bg);font-family:Ubuntu,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,.guide-link{border-radius:var(--radius)}
+button,.guide-link{background:var(--control);border-color:var(--line);color:var(--text);box-shadow:none}
+button:hover,.guide-link:hover{background:var(--hover);border-color:#a88b80}
+.primary{background:var(--action);border-color:var(--orange);color:white;font-weight:650}
+.primary:hover{background:#a93410;border-color:var(--accent)}
+button[aria-pressed=true]{background:#53352f;border-color:var(--orange);color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+header{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:none;border-top:3px solid var(--orange)}
+h1{font-size:clamp(26px,3vw,34px);font-weight:650;letter-spacing:-.025em}
+h2,h3{font-weight:650;letter-spacing:-.015em}
+.eyebrow,.tag{letter-spacing:.08em;font-weight:650}
+.panel,.stat{background:var(--panel);border-color:var(--line);border-radius:var(--radius);box-shadow:none}
+.stat strong{color:var(--text);font-weight:600}
+.stat:last-child strong{color:var(--green)}
+.track,#levels .track{background:#534651;border-radius:3px}
+.track span,#levels .track span{background:var(--green);border-radius:3px}
+#levels .level-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:none;gap:9px}
+#levels .level-card .num{background:#433742;color:#f4d0c0;border-radius:4px;font-weight:650}
+#levels .leveltext{font-weight:650}
+#levels .level-state{display:flex;align-items:center;justify-content:flex-end;gap:4px;color:var(--muted)}
+.level-state svg{width:13px;height:13px;flex-shrink:0}
+#levels .level-card .card-action{background:var(--control);color:var(--text);border-radius:4px;font-weight:600}
+#levels .level-card.available{background:#382b31;border:1px solid var(--orange);box-shadow:inset 3px 0 var(--orange)}
+#levels .level-card.available .num{background:var(--action);color:white}
+#levels .level-card.available .card-action{background:var(--action);color:white}
+#levels .level-card.available .level-state{color:var(--accent)}
+#levels .level-card.done{border-color:#698b68}
+#levels .level-card.done .num,#levels .level-card.done .card-action{background:#364d36;color:#d4efd0}
+#levels .level-card.done .level-state{color:var(--green)}
+#levels .level-card:disabled{background:#29242b;color:#c1b6be;border-color:#49404a;box-shadow:none}
+#levels .level-card:disabled .level-state,#levels .level-card:disabled .level-description,#levels .level-card:disabled .card-action{color:#bdb2bb}
+#levels .level-card:disabled .card-action{background:#352e37}
+#levels .level-card:not(:disabled):hover{background:#3b3038;border-color:var(--accent);transform:none;box-shadow:none}
+#levels .level-card:not(:disabled):active{transform:none}
+.terminal{border:1px solid #79586c;background:var(--terminal);border-radius:var(--radius);box-shadow:0 3px 10px #0003}
+.terminal:focus-within{border-color:var(--accent)}
+.termbar{background:#39333b;color:var(--text)}
+.termbar button{background:#49404a;border-color:#766876}
+.termbar .dots i{background:var(--orange)}
+.termbar .dots i:nth-child(2),.termbar .dots i:nth-child(3){background:#a396a0}
+.termcontent{color:#f5eef3;font-family:"Ubuntu Mono","Cascadia Mono",Consolas,ui-monospace,monospace}
+.prompt{color:#a6e28f}.prompt .path{color:#b8c8f4}.termnote{color:#cdb4c7}
+.kbd{background:#493b48;color:#e5dbe2;border-radius:3px}
+.mission.selected .check{background:#663626;border-color:var(--orange);color:#fff}
+.mission.completed .check,.mission.completed.selected .check{background:#375b38;border-color:#8fbd8b;color:#fff;box-shadow:none}
+.mission.completed .missiontitle,.mission.completed.selected .missiontitle{color:#bde1b8}
+.mission:not(.selected):not(.completed) .missiontitle{color:var(--muted)}
+.mission.completed{border-bottom-color:#4b614a}
+.mission.completed .missionbody{border-color:#698b68}
+.hint{background:#40352a;color:var(--amber);border-radius:4px}
+.level-complete{background:#2e4030;border-color:#698b68;border-radius:var(--radius)}
+.search,.answer input,.guide-filters #category{background:var(--surface);border-color:var(--line);color:var(--text);border-radius:4px}
+.ref{background:var(--surface);border-color:var(--line);border-radius:var(--radius)}
+.ref:hover{background:#382e37;border-color:var(--accent)}
+.ref code{color:var(--accent);font-family:"Ubuntu Mono",Consolas,ui-monospace,monospace}
+.guide-link.quick-guide{background:var(--control);border-color:var(--line);color:var(--text);border-radius:var(--radius);box-shadow:0 2px 6px #0003}
+.guide-link.quick-guide:hover{border-color:var(--accent)}
+.about-trigger{background:transparent;color:var(--muted);border-color:var(--line);border-radius:var(--radius)}
+.about-trigger:hover{background:var(--control);color:var(--text)}
+.about-dialog{background:var(--panel);border-color:var(--line);border-radius:8px;box-shadow:0 8px 24px #0006}
+.about-dialog::backdrop{background:#100d12b8;backdrop-filter:none}
+.about-dialog .about-note{background:var(--surface);border-radius:4px}
+.welcome-dialog,.welcome-dialog::backdrop{background:var(--bg)}
+.welcome-content{gap:14px}
+.welcome-content img{width:clamp(64px,12vw,90px)}
+.welcome-content h2{font-weight:650}
+.welcome-next{background:var(--panel);border-radius:var(--radius);border-left:3px solid var(--orange)}
+.welcome-content button{border-radius:var(--radius)}
+.touch-tabs{background:var(--surface);border-color:var(--line);border-radius:var(--radius)}
+.touch-tabs button[aria-pressed=true]{background:#53352f;border-color:var(--orange);color:var(--text)}
+.touch-nav{background:#29232c;border-color:var(--line);box-shadow:none}
+.touch-nav button,.touch-nav a{border-radius:4px}
+.touch-nav [aria-current=page]{background:#53352f;color:var(--accent)}
+.touch-keys button{background:var(--control);border-color:var(--line)}
+/* Animaciones funcionales: sin brillo, rebotes ni escalonados decorativos. */
+@keyframes ubuntu-fade{from{opacity:0}to{opacity:1}}
+.shell>header,.guide-page>.guide,.brand-title img,.welcome-content img,#homeScreen:not([hidden]) .level-card,#homeScreen:not([hidden]) .level-card.available .card-action{animation:none}
+#homeScreen:not([hidden]),#practiceScreen:not([hidden]),.welcome-dialog[open],.welcome-content,.about-dialog[open]{animation:ubuntu-fade .18s ease-out both}
+.mission.just-completed .check{animation:ubuntu-fade .22s ease-out}
+.mission.just-completed{animation:none}
+.level-complete{animation:ubuntu-fade .2s ease-out}
+#levels .level-card:not(:disabled),button:not(:disabled),.guide-link{transition:background .15s,border-color .15s,color .15s}
+@media(max-height:500px){.welcome-content{gap:8px}.welcome-content img{width:52px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

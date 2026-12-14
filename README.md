@@ -24,6 +24,10 @@ Laboratorio interactivo de terminal Linux para practicar la UT4 de Sistemas Oper
 
 - La bienvenida cambia automáticamente según el progreso. En móviles, usa la navegación inferior, las vistas Terminal/Misiones y las teclas táctiles. En tablets horizontales, la terminal y las tareas se muestran juntas. El manifiesto y el service worker permiten instalación y uso sin conexión en navegadores compatibles, después de una primera carga correcta por HTTPS.
 
+## Diseño
+
+Interfaz propia inspirada en Ubuntu: berenjena, naranja, superficies planas, tipografía del sistema y controles táctiles. No es un producto oficial de Ubuntu ni de Canonical.
+
 ## Características
 
 24 niveles con desbloqueo progresivo y pantalla de inicio, 156 misiones, simulacros de examen, terminal ficticia, validación automática, pistas y soluciones, guía buscable, autocompletado con Tab, historial con flechas, estadísticas y progreso local. Las operaciones de paquetes, red, GRUB y archivos son simuladas. El progreso se guarda únicamente en el navegador; no se recopilan datos ni se solicitan contraseñas reales.
