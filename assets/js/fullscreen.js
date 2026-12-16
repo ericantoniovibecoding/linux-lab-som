@@ -122,7 +122,7 @@
   });
 
   document.addEventListener('keydown', event => {
-    if (expanded && event.key === 'Escape' && !document.getElementById('nanoOverlay')) {
+    if (expanded && event.key === 'Escape' && !document.querySelector('dialog[open], #nanoOverlay')) {
       event.preventDefault();
       event.stopImmediatePropagation();
       void leave();

@@ -15,7 +15,7 @@ def inline_page(name, scripts):
         html = re.sub(r'<script src="assets/js/'+script+r'\.js(?:\?[^"]*)?"></script>', lambda m: '<script>'+ (ROOT/f'assets/js/{script}.js').read_text(encoding='utf-8')+'</script>', html)
     return html
 
-HTML = inline_page('index.html', ('missions', 'app', 'about', 'touch', 'fullscreen', 'connection'))
+HTML = inline_page('index.html', ('missions', 'app', 'about', 'touch', 'fullscreen', 'guide', 'connection'))
 GUIDE = inline_page('guia.html', ('missions', 'guide', 'about', 'connection'))
 
 def load(page, saved=None):
@@ -108,6 +108,11 @@ with sync_playwright() as p:
     page.locator('#fullscreenHint').click()
     assert not page.locator('#fullscreenHintText').is_visible()
     assert page.locator('#terminalPane').bounding_box()['height'] >= 999
+    page.locator('#quickGuide').click()
+    assert page.locator('#guideDialog').is_visible()
+    page.keyboard.press('Escape')
+    assert not page.locator('#guideDialog').is_visible()
+    assert page.locator('#fullscreenBtn').get_attribute('aria-pressed') == 'true'
     page.locator('#cmd').press('Escape')
     assert page.locator('#fullscreenBtn').get_attribute('aria-pressed') == 'false'
     assert page.locator('#tasks').is_visible()
@@ -135,21 +140,58 @@ with sync_playwright() as p:
     page.get_by_role('button',name='Ocultar pista',exact=True).click()
     page.get_by_role('button',name='Ver orden',exact=True).click()
     assert page.locator('#cmd').input_value()=='whoami'
-    # Verify both links request a separate tab and the guide runs independently.
-    for selector in ('#guideBtn', '#quickGuide'):
-        link = page.locator(selector)
-        assert link.get_attribute('href') == 'guia.html'
-        assert link.get_attribute('target') == '_blank'
-        assert 'noopener' in link.get_attribute('rel').split()
+    # The guide must not run a command, change missions or lose a draft.
+    page.locator('#guideBtn').click()
+    assert page.locator('#guideDialog').is_visible()
+    assert page.locator('#guideView').inner_text() == 'Nivel 1 · Primer contacto'
+    assert page.locator('#guideDialog a').get_attribute('href') == 'guia.html'
+    page.locator('#search').fill('¿Dónde estoy?')
+    assert page.locator('.ref code').first.inner_text() == 'pwd'
+    page.locator('#closeGuide').click()
+    assert page.locator('#cmd').input_value() == 'whoami'
+    page.locator('#cmd').fill('')
+    page.keyboard.press('F2')
+    page.locator('#search').fill('ver archivos ocultos')
+    assert page.locator('.ref code').all_inner_texts()[:2] == ['ls -a', 'ls -la']
+    page.locator('.guide-star').first.click()
+    page.locator('[data-view="favorites"]').click()
+    assert page.locator('.ref code').all_inner_texts() == ['ls -a']
+    before = page.locator('#output').inner_text()
+    page.locator('.insert-command').click()
+    assert not page.locator('#guideDialog').is_visible()
+    assert page.locator('#cmd').input_value() == 'ls -a'
+    assert page.locator('#output').inner_text() == before
+    assert page.evaluate('task === 0 && !freeMode')
+    page.locator('#cmd').fill('')
+    page.locator('#quickGuide').click()
+    page.locator('[data-view="recent"]').click()
+    assert page.locator('.ref code').first.inner_text() == 'ls -a'
+    page.locator('#search').fill('quién soy')
+    page.locator('#search').press('ArrowDown')
+    page.keyboard.press('Enter')
+    assert page.locator('#cmd').input_value() == 'whoami'
+    # The standalone guide exposes all 128 references in short pages.
     guide = browser.new_page(viewport={'width': 1440, 'height': 1000},reduced_motion='reduce')
     guide.on('pageerror', lambda error: errors.append(str(error)))
     clipboard = '<script>Object.defineProperty(navigator,"clipboard",{value:{writeText:async text=>{window.copiedCommand=text}}});</script>'
     guide.set_content(GUIDE.replace('</head>',clipboard+'</head>',1))
     guide.wait_for_selector('.ref')
-    assert guide.locator('tbody tr.ref').count() == 128
+    assert guide.locator('#categoryList button').count() == 10
+    total_refs = 0
+    for category in guide.locator('#categoryList button').all():
+        category.click()
+        while True:
+            rows = guide.locator('.ref').count()
+            assert 0 < rows <= 6
+            total_refs += rows
+            if guide.locator('#guideNext').is_disabled():
+                break
+            guide.locator('#guideNext').click()
+    assert total_refs == 128
+    guide.locator('#clearSearch').click()
     for width in (320, 390, 768, 1440):
         guide.set_viewport_size({'width':width,'height':1000})
-        assert guide.locator('.table-box').evaluate('el => el.scrollWidth <= el.clientWidth + 1')
+        assert guide.locator('#commandGuide').evaluate('el => el.scrollWidth <= el.clientWidth + 1')
     guide.locator('#aboutBtn').click()
     assert guide.locator('#aboutDialog').is_visible()
     guide.locator('#aboutClose').click()
@@ -164,8 +206,12 @@ with sync_playwright() as p:
     assert guide.locator('#copyStatus').inner_text() == 'Copiado: whoami'
     assert guide.evaluate('window.copiedCommand') == 'whoami'
     guide.locator('#clearSearch').click()
-    guide.locator('#category').select_option('Navegación')
-    assert guide.locator('.ref').count() == 8
+    guide.locator('[data-view="recent"]').click()
+    assert guide.locator('.ref code').first.inner_text() == 'whoami'
+    guide.locator('[data-view="Navegación"]').click()
+    assert guide.locator('.ref').count() == 6
+    guide.locator('#guideNext').click()
+    assert guide.locator('.ref').count() == 2
     for width in (390, 768, 1440):
         guide.set_viewport_size({'width':width,'height':1000})
         assert guide.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
@@ -265,7 +311,16 @@ with sync_playwright() as p:
     mobile.locator('#missionsTab').click()
     assert mobile.locator('#tasks').is_visible()
     assert not mobile.locator('#terminalPane').is_visible()
-    mobile.locator('#terminalTab').click()
+    mobile.locator('#touchGuide').click()
+    assert mobile.locator('#guideDialog').is_visible()
+    assert mobile.locator('#guideDialog').evaluate('el => el.scrollWidth <= el.clientWidth + 1')
+    mobile.locator('#categories summary').click()
+    mobile.locator('[data-view="Navegación"]').click()
+    mobile.get_by_role('button', name='Insertar pwd', exact=True).click()
+    assert mobile.locator('#terminalPane').is_visible()
+    assert mobile.locator('#cmd').input_value() == 'pwd'
+    assert mobile.locator('#statDone').inner_text() == '1 / 156'
+    mobile.locator('#cmd').fill('')
     mobile.evaluate("Object.defineProperty(document, 'fullscreenEnabled', {value: false, configurable: true})")
     mobile.locator('#fullscreenBtn').click()
     assert mobile.locator('#fullscreenBtn').get_attribute('aria-pressed') == 'true'
@@ -298,9 +353,11 @@ with sync_playwright() as p:
     free = browser.new_page(viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=True)
     free.on('pageerror', lambda error: errors.append(str(error)))
     load(free)
-    free.locator('#touchMore').click()
-    free.locator('#touchFree').click()
+    free.locator('#touchGuide').click()
+    free.get_by_role('button', name='Insertar whoami', exact=True).click()
     assert free.locator('#terminalPane').is_visible()
+    assert free.evaluate('freeMode')
+    assert free.locator('#cmd').input_value() == 'whoami'
     run(free, 'whoami')
     assert free.locator('#statDone').inner_text() == '0 / 156'
     free.close()

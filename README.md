@@ -34,18 +34,30 @@ Linux Lab es una herramienta de estudio para la UT4 de **Sistemas Operativos Mon
 | --- | --- |
 | Retomar el curso o repasar | Pulsa **Continuar nivel** para retomar la primera misión pendiente o elige un nivel desbloqueado en la lista. |
 | Resolver una duda | **Pista** muestra una orientación. **Ver orden** escribe una solución en la terminal para que puedas probarla. |
-| Consultar una orden | La **Guía de comandos** se abre en otra pestaña. Busca entre 128 referencias, filtra por una de las 10 categorías y pulsa **Copiar**. |
+| Consultar una orden | Pulsa **Guía de comandos** o **F2** para buscar una orden sin salir de la misión. En móvil, pulsa **Guía**. |
 | Probar comandos sin cambiar tu puntuación | **Práctica libre**. En móvil, abre **Más → Práctica libre**. |
 | Ampliar la terminal | **Pantalla completa** mantiene la misión, la pista y el progreso a la vista. Pulsa **Esc** o el mismo botón para salir. |
 
 En pantallas pequeñas, alterna entre **Terminal** y **Misiones**. El teclado auxiliar incluye las flechas del historial, **Tab**, **Ctrl+C** y símbolos frecuentes.
+
+## Guía rápida de comandos
+
+Escribe una orden o describe lo que quieres hacer. Por ejemplo, **ver archivos ocultos** muestra primero `ls -a` y `ls -la`. Si escribes **dónde estoy**, aparece `pwd`. La búsqueda funciona sin conexión, admite sinónimos y no distingue tildes.
+
+- **Sugerencias** destaca comandos del tema del nivel. Las sugerencias se mantienen al cambiar de misión.
+- **Categorías** agrupa las 128 referencias en 10 temas. Las flechas permiten pasar de una página a otra, con un máximo de seis resultados por página.
+- **Favoritos** reúne los comandos que marcas con la estrella. **Recientes** muestra los últimos 12 que hayas copiado o insertado. Ambas listas se guardan en este navegador.
+- **Insertar** prepara la orden en la terminal y vuelve a tu misión. Si hay texto escrito, te pregunta antes de sustituirlo. Solo se ejecuta al pulsar **Intro** o **Ejecutar**. Desde la lista de niveles o la [guía independiente](https://ericantoniovibecoding.github.io/linux-lab-som/guia.html), abre la práctica libre.
+- **Copiar** envía la orden al portapapeles. Para consultar la guía por separado, pulsa **Otra pestaña**.
 
 <details>
 <summary><strong>Atajos de teclado</strong></summary>
 
 | Tecla | Acción |
 | --- | --- |
-| Intro | Ejecutar la orden escrita. |
+| F2 / Esc | Abrir la guía o cerrarla sin perder la misión. |
+| ↓ y luego Intro en la guía | Seleccionar el primer resultado e insertarlo en la terminal. |
+| Intro en la terminal | Ejecutar la orden escrita. |
 | Tab | Completar una orden o un nombre de archivo. |
 | ↑ / ↓ | Recorrer el historial de la sesión. |
 | Ctrl+C | Interrumpir la orden actual. |
@@ -68,11 +80,11 @@ La aplicación es estática. Funciona sin servidor de aplicaciones, base de dato
 
 | Tecnología | Función en Linux Lab |
 | --- | --- |
-| HTML5 y WAI-ARIA | La [interfaz](index.html) y la [guía](guia.html) utilizan secciones, diálogos, tablas, barras de progreso y avisos para lectores de pantalla. |
-| CSS, Grid, Flexbox y consultas de medios | Los [estilos](assets/css/styles.css) definen tipografía, enlaces y controles. La [cuadrícula de niveles](assets/css/level-cards.css), los [controles táctiles](assets/css/touch.css) y la [vista ampliada](assets/css/fullscreen.css) se adaptan al espacio disponible. |
+| HTML5 y WAI-ARIA | La [interfaz](index.html) y la [guía](guia.html) utilizan secciones, diálogos, listas, barras de progreso y avisos para lectores de pantalla. |
+| CSS, Grid, Flexbox y consultas de medios | Los [estilos](assets/css/styles.css) definen tipografía, enlaces y controles. La [guía](assets/css/guide.css), la [cuadrícula de niveles](assets/css/level-cards.css), los [controles táctiles](assets/css/touch.css) y la [vista ampliada](assets/css/fullscreen.css) se adaptan al espacio disponible. |
 | SVG | El [icono](assets/img/logo.svg), los estados de los niveles y los controles se dibujan con gráficos vectoriales. |
 | JavaScript, DOM y eventos de teclado y puntero | El [motor](assets/js/app.js) interpreta órdenes, valida resultados y actualiza la sesión. La [guía](assets/js/guide.js) busca y filtra las referencias. |
-| Web Storage (`localStorage`) y JSON | Conservan las misiones resueltas y los niveles desbloqueados entre visitas. |
+| Web Storage (`localStorage`) y JSON | Conservan las misiones resueltas, el nivel desbloqueado, los favoritos y los comandos recientes entre visitas. |
 | Clipboard API | Copia comandos desde la guía. Si el navegador restringe el acceso, puedes seleccionar el texto manualmente. |
 | Fullscreen API, Visual Viewport, `matchMedia` y `MutationObserver` | Sincronizan la [pantalla completa](assets/js/fullscreen.js) y la [vista móvil](assets/js/touch.js) con la misión activa, el tamaño visible y el teclado virtual. |
 | Web App Manifest y Service Worker | El [manifiesto](manifest.webmanifest) describe la aplicación instalable. El [registro](assets/js/install.js) activa el servicio en HTTPS. |

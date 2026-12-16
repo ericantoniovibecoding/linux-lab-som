@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="assets/css/level-cards.css?v=7">
   <link rel="stylesheet" href="assets/css/touch.css?v=7">
   <link rel="stylesheet" href="assets/css/fullscreen.css?v=7">
+  <link rel="stylesheet" href="assets/css/guide.css?v=8">
 </head>
 <body>
   <main class="shell">
@@ -22,7 +23,7 @@
       <nav class="links" aria-label="Navegación principal">
         <button class="link" id="homeBtn" hidden>Inicio</button>
         <button class="link" id="freeBtn" aria-pressed="false">Práctica libre</button>
-        <a class="new-tab" id="guideBtn" href="guia.html" target="_blank" rel="noopener" aria-label="Consultar comandos (nueva pestaña)">Consultar comandos</a>
+        <button type="button" class="link" id="guideBtn" aria-haspopup="dialog" aria-controls="guideDialog" title="Guía de comandos (F2)">Consultar comandos</button>
         <button class="link" id="resetAll">Reiniciar progreso</button>
       </nav>
     </header>
@@ -113,7 +114,7 @@
               <button id="runBtn">Ejecutar ↵</button>
               <button id="stopBtn">Detener / Ctrl+C</button>
             </div>
-            <a class="new-tab" id="quickGuide" href="guia.html" target="_blank" rel="noopener" aria-label="Abrir la guía de comandos (nueva pestaña)">Guía de comandos</a>
+            <button type="button" class="link" id="quickGuide" aria-haspopup="dialog" aria-controls="guideDialog" title="Guía de comandos (F2)">Guía de comandos</button>
           </div>
           <div class="terminal-info">
             <p><kbd>Intro</kbd> ejecutar · <kbd>Tab</kbd> completar · <kbd>↑ ↓</kbd> historial · <kbd>Ctrl+C</kbd> detener</p>
@@ -146,7 +147,7 @@
     <nav class="touch-nav" id="touchNav" aria-label="Navegación móvil">
       <button type="button" id="touchHome" aria-current="page"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/></svg><span>Inicio</span></button>
       <button type="button" id="touchPractice"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></svg><span>Práctica</span></button>
-      <a href="guia.html" target="_blank" rel="noopener" aria-label="Guía (nueva pestaña)"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1zm0 0v15"/></svg><span>Guía</span></a>
+      <button type="button" id="touchGuide" aria-haspopup="dialog" aria-controls="guideDialog"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1zm0 0v15"/></svg><span>Guía</span></button>
       <button type="button" id="touchStats"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10m5 10V4m5 16v-8m5 8V7"/></svg><span>Progreso</span></button>
       <button type="button" id="touchMore" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>Más</span></button>
     </nav>
@@ -158,11 +159,20 @@
       <button type="button" id="touchMenuClose">Cerrar</button>
     </dialog>
   </main>
+  <dialog id="guideDialog" aria-labelledby="guideTitle">
+    <div class="guide-heading">
+      <h2 id="guideTitle">Guía de comandos</h2>
+      <a class="new-tab" href="guia.html" target="_blank" rel="noopener" aria-label="Abrir guía en otra pestaña">Otra pestaña</a>
+      <button type="button" id="closeGuide" title="Cerrar guía (Esc)">Cerrar</button>
+    </div>
+    <section id="commandGuide" aria-label="Buscador de comandos"></section>
+  </dialog>
   <script src="assets/js/missions.js?v=7"></script>
   <script src="assets/js/app.js?v=7"></script>
   <script src="assets/js/about.js?v=7"></script>
   <script src="assets/js/touch.js?v=7.2"></script>
-  <script src="assets/js/fullscreen.js?v=7"></script>
+  <script src="assets/js/fullscreen.js?v=8"></script>
+  <script src="assets/js/guide.js?v=8"></script>
   <script src="assets/js/install.js?v=7"></script>
   <script src="assets/js/connection.js?v=7"></script>
 </body>

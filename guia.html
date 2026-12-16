@@ -11,6 +11,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg?v=7">
   <link rel="stylesheet" href="assets/css/styles.css?v=7.1">
+  <link rel="stylesheet" href="assets/css/guide.css?v=8">
 </head>
 <body>
   <main class="shell guide-page">
@@ -21,28 +22,7 @@
     <p id="connectionNotice" class="notice" role="status" hidden>
       <strong>Modo sin conexión.</strong> Puedes seguir practicando con el contenido guardado.
     </p>
-    <section aria-label="Buscador de comandos">
-      <p>Busca una orden o su significado. Puedes copiarla y volver a la pestaña del simulador para probarla.</p>
-      <div class="guide-filters">
-        <label for="search">Buscar comando o significado
-          <input type="search" id="search" placeholder="Ej. archivos ocultos, núcleo, fecha…" autocomplete="off">
-        </label>
-        <label for="category">Categoría
-          <select id="category"><option value="">Todas las categorías</option></select>
-        </label>
-        <button id="clearSearch" type="button">Limpiar filtros</button>
-      </div>
-      <p class="small" id="resultCount" role="status" aria-live="polite"></p>
-      <div class="table-box" tabindex="0" role="region" aria-label="Resultados de la búsqueda">
-        <table aria-label="Referencias de comandos">
-          <thead>
-            <tr><th scope="col">Comando</th><th scope="col">Significado</th><th scope="col" class="category">Categoría</th><th scope="col">Acción</th></tr>
-          </thead>
-          <tbody id="refs"></tbody>
-        </table>
-      </div>
-      <p id="copyStatus" class="notice" role="status" aria-live="polite"></p>
-    </section>
+    <section id="commandGuide" aria-label="Buscador de comandos"></section>
     <footer class="project-footer">
       <button type="button" class="link" id="aboutBtn" aria-haspopup="dialog" aria-controls="aboutDialog">Acerca del proyecto</button>
     </footer>
@@ -63,7 +43,7 @@
     </dialog>
   </main>
   <script src="assets/js/missions.js?v=7"></script>
-  <script src="assets/js/guide.js?v=7"></script>
+  <script src="assets/js/guide.js?v=8"></script>
   <script src="assets/js/about.js?v=7"></script>
   <script src="assets/js/install.js?v=7"></script>
   <script src="assets/js/connection.js?v=7"></script>
