@@ -73,6 +73,16 @@ a, .link, .missiontitle {
   text-decoration: underline;
 }
 a:hover, .link:hover, .missiontitle:hover { color: var(--hover); }
+.new-tab::after {
+  content: '';
+  display: inline-block;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-left: 4px;
+  background: currentColor;
+  clip-path: polygon(22% 0, 100% 0, 100% 78%, 85% 78%, 85% 26%, 11% 100%, 0 89%, 74% 15%, 22% 15%);
+}
 .link {
   min-height: var(--action);
   background: none;
