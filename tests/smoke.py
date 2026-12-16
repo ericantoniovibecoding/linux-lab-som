@@ -15,8 +15,8 @@ def inline_page(name, scripts):
         html = re.sub(r'<script src="assets/js/'+script+r'\.js(?:\?[^"]*)?"></script>', lambda m: '<script>'+ (ROOT/f'assets/js/{script}.js').read_text(encoding='utf-8')+'</script>', html)
     return html
 
-HTML = inline_page('index.html', ('missions', 'app', 'about', 'touch', 'fullscreen', 'button-glow'))
-GUIDE = inline_page('guia.html', ('missions', 'guide', 'about', 'button-glow'))
+HTML = inline_page('index.html', ('missions', 'app', 'about', 'touch', 'fullscreen', 'connection'))
+GUIDE = inline_page('guia.html', ('missions', 'guide', 'about', 'connection'))
 
 def load(page, saved=None):
     storage = '<script>Object.defineProperty(window,"localStorage",{value:(()=>{const data='+json.dumps(saved or {})+';return {getItem:k=>data[k]??null,setItem:(k,v)=>data[k]=String(v),removeItem:k=>delete data[k]}})()});</script>'
@@ -63,7 +63,11 @@ with sync_playwright() as p:
     page.wait_for_selector('.level-card')
     assert page.locator('#welcomeDialog').is_visible()
     assert page.locator('#welcomeTitle').inner_text() == '¡Bienvenido a Linux Lab!'
-    for width,height in ((390,844),(844,390),(768,1024),(1440,1000)):
+    assert page.locator('#welcomeNext').inner_text() == 'Nivel 1 · Primer contacto'
+    assert page.locator('#welcomeDialog').evaluate('el => getComputedStyle(el).backgroundColor') == 'rgb(255, 255, 255)'
+    assert page.locator('#welcomeBrowse').evaluate('el => getComputedStyle(el).color') == 'rgb(0, 0, 204)'
+    assert page.locator('#welcomeStart').evaluate('el => getComputedStyle(el).borderRadius') == '0px'
+    for width,height in ((320,568),(390,844),(844,390),(768,1024),(1440,1000)):
         page.set_viewport_size({'width':width,'height':height})
         bounds=page.locator('#welcomeDialog').bounding_box()
         assert abs(bounds['x'])<=1 and abs(bounds['y'])<=1
@@ -87,7 +91,7 @@ with sync_playwright() as p:
     assert page.locator('.level-card:disabled').count() == 23
     assert page.locator('.level-card').count() == 24
     assert page.locator('#levels').evaluate("(el) => getComputedStyle(el).display") == 'grid'
-    for width, columns in ((390,2),(768,3),(1024,3),(1440,4)):
+    for width, columns in ((320,2),(390,2),(768,3),(1024,3),(1440,4)):
         page.set_viewport_size({'width':width,'height':1000})
         assert page.locator('#levels').evaluate("(el) => getComputedStyle(el).gridTemplateColumns.split(' ').length") == columns
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
@@ -135,7 +139,7 @@ with sync_playwright() as p:
     page.locator('#cmd').press('Tab')
     assert page.locator('#cmd').input_value().strip()=='whoami'
     page.get_by_role('button',name='Pista',exact=True).click()
-    assert page.locator('.hint').is_visible()
+    assert page.locator('.missionbody .hint').is_visible()
     page.get_by_role('button',name='Ocultar pista',exact=True).click()
     page.get_by_role('button',name='Ver orden',exact=True).click()
     assert page.locator('#cmd').input_value()=='whoami'
@@ -150,6 +154,10 @@ with sync_playwright() as p:
     clipboard = '<script>Object.defineProperty(navigator,"clipboard",{value:{writeText:async text=>{window.copiedCommand=text}}});</script>'
     guide.set_content(GUIDE.replace('</head>',clipboard+'</head>',1))
     guide.wait_for_selector('.ref')
+    assert guide.locator('tbody tr.ref').count() == 128
+    for width in (320, 390, 768, 1440):
+        guide.set_viewport_size({'width':width,'height':1000})
+        assert guide.locator('.table-box').evaluate('el => el.scrollWidth <= el.clientWidth + 1')
     guide.locator('#aboutBtn').click()
     assert guide.locator('#aboutDialog').is_visible()
     guide.locator('#aboutClose').click()
@@ -158,6 +166,7 @@ with sync_playwright() as p:
     assert guide.locator('.ref').count()>0
     guide.locator('#search').fill('zzyyxx')
     assert guide.locator('.ref').count()==0
+    assert 'No se encontraron comandos' in guide.locator('#refs').inner_text()
     guide.locator('#search').fill('whoami')
     guide.get_by_role('button', name='Copiar whoami', exact=True).first.click()
     assert guide.locator('#copyStatus').inner_text() == 'Copiado: whoami'
@@ -199,7 +208,7 @@ with sync_playwright() as p:
         page.locator('#nextLevelBtn').click()
     assert count==156 and page.locator('#statDone').inner_text()=='156 / 156'
     assert page.locator('#statLevels').inner_text()=='24 / 24'
-    # Persistence, individual reset, completion animation and responsive layout.
+    # Persistence, individual reset, completion and responsive layout.
     saved = page.evaluate("({'som-linuxlab-v1': localStorage.getItem('som-linuxlab-v1'), 'som-linuxlab-unlocked-v6': localStorage.getItem('som-linuxlab-unlocked-v6')})")
     page.close()
     page=browser.new_page(viewport={'width':1440,'height':1000},reduced_motion='reduce')
@@ -238,7 +247,7 @@ with sync_playwright() as p:
     page.locator('.missiontitle').nth(3).click()
     page.evaluate('window.scrollTo(0,0)')
     page.screenshot(path=str(ROOT/'tests'/'captura.png'),animations='disabled')
-    for width in (390,768,1440):
+    for width in (320,390,768,1440):
         page.set_viewport_size({'width':width,'height':1000})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),f'Desbordamiento a {width}px'
     page.locator('#homeBtn').click()
@@ -291,6 +300,14 @@ with sync_playwright() as p:
     assert mobile.locator('#homeScreen').is_visible()
     assert mobile.locator('#statDone').inner_text() == '2 / 156'
     mobile.close()
+    free = browser.new_page(viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=True)
+    free.on('pageerror', lambda error: errors.append(str(error)))
+    load(free)
+    free.locator('#welcomeFree').click()
+    assert free.locator('#terminalPane').is_visible()
+    run(free, 'whoami')
+    assert free.locator('#statDone').inner_text() == '0 / 156'
+    free.close()
     assert not errors, errors
     print('156/156 misiones, persistencia, botones, teclado, modo libre, reset, diseño adaptable: OK. 0 errores JavaScript.')
     browser.close()

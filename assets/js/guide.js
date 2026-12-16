@@ -45,6 +45,7 @@ async function copyCommand(command, button) {
 function renderGuide() {
   const words = normalize(search.value).split(/\s+/).filter(Boolean);
   root.replaceChildren();
+  root.closest('.table-box').scrollTop = 0;
   status.textContent = '';
   let shown = 0;
   const total = refs.reduce((n, group) => n + group.rows.length, 0);
@@ -52,18 +53,28 @@ function renderGuide() {
     if (category.value && category.value !== group.name) continue;
     for (const [command, meaning] of group.rows) {
       if (!words.every(word => normalize(command + ' ' + meaning + ' ' + group.name).includes(word))) continue;
-      const card = make('article', 'ref');
-      const copy = make('button', 'copy-command', 'Copiar');
+      const row = make('tr', 'ref');
+      const commandCell = make('td');
+      commandCell.append(make('code', '', command), make('small', '', group.name));
+      const action = make('td');
+      const copy = make('button', 'link copy-command', 'Copiar');
       copy.type = 'button';
       copy.setAttribute('aria-label', 'Copiar ' + command);
       copy.addEventListener('click', () => copyCommand(command, copy));
-      card.append(make('div', 'small', group.name), make('code', '', command), make('p', '', meaning), copy);
-      root.append(card);
+      action.append(copy);
+      row.append(commandCell, make('td', '', meaning), make('td', 'category', group.name), action);
+      root.append(row);
       shown++;
     }
   }
   count.textContent = shown + ' de ' + total + ' referencias';
-  if (!shown) root.append(make('p', '', 'No se encontraron comandos. Prueba otra palabra o categoría.'));
+  if (!shown) {
+    const row = make('tr');
+    const message = make('td', '', 'No se encontraron comandos. Prueba otra palabra o categoría.');
+    message.colSpan = 4;
+    row.append(message);
+    root.append(row);
+  }
 }
 search.addEventListener('input', renderGuide);
 category.addEventListener('change', renderGuide);

@@ -1,88 +1,95 @@
-/* Touch layout and welcome. Desktop cards and split practice remain unchanged. */
-.touch-nav,.touch-practice,.touch-keys{display:none}
-/* Bienvenida de pantalla completa, sin mostrar el laboratorio detrás. */
-@keyframes welcome-page-in{from{opacity:0}to{opacity:1}}
-@keyframes welcome-body-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.welcome-dialog{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:auto;overscroll-behavior:contain;color:var(--text);background:radial-gradient(ellipse at 50% 12%,#203d56 0%,#142238 35%,#0e1728 76%);box-shadow:none}
-.welcome-dialog[open]{display:flex;flex-direction:column;animation:welcome-page-in .2s ease-out both}
-.welcome-dialog::backdrop{background:#0e1728}
-body:has(.welcome-dialog[open]){overflow:hidden}
-.welcome-content{width:min(100%,560px);margin:auto;flex-shrink:0;text-align:center;padding:calc(clamp(24px,6vh,60px) + env(safe-area-inset-top,0px)) clamp(20px,5vw,36px) calc(clamp(24px,6vh,60px) + env(safe-area-inset-bottom,0px));display:grid;gap:16px;animation:welcome-body-in .38s ease-out both}
-.welcome-content img{width:clamp(72px,12vw,108px);height:auto;margin:0 auto 6px;animation:lab-logo-in .4s ease-out both}
-.welcome-content h2{font-size:clamp(27px,5vw,46px);line-height:1.13;margin:0;text-wrap:balance}
-.welcome-content p{margin:0;line-height:1.6;font-size:clamp(14px,2.4vw,16px)}
-.welcome-next{padding:14px;border:1px solid var(--line);border-radius:12px;background:#111e30;color:var(--text);font-weight:650}
-.welcome-progress{text-align:left;padding:8px 0}
-.welcome-progress-label{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}
-.welcome-content .track{height:8px}
-.welcome-content button{min-height:48px;border-radius:12px}
-.welcome-content .welcome-local{font-size:12px;margin-top:8px}
-@media(max-height:500px){.welcome-content{gap:9px;padding-top:18px;padding-bottom:18px}.welcome-content img{width:52px}.welcome-content h2{font-size:25px}.welcome-content button{min-height:42px}}
-@media(prefers-reduced-motion:reduce){.welcome-content{animation:none!important}}
-.touch-menu-actions{display:grid;gap:10px}
-.touch-menu-actions button{min-height:44px}
-@media (max-width:1180px){
-  .touch-keys{display:flex;gap:6px;flex-wrap:wrap;padding:9px 0}
-  .touch-keys button{min-height:38px;flex:1 0 auto;padding:5px 9px;font:600 13px ui-monospace,monospace}
-  .practice-layout .termcontent{height:clamp(230px,48vh,480px)}
+/* Teclado auxiliar, pestañas de práctica y navegación móvil. */
+.touch-nav, .touch-practice, .touch-keys { display: none; }
+#touchMenu[open] { display: grid; gap: 10px; }
+@media (max-width: 1180px), (pointer: coarse) {
+  .touch-keys {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .touch-keys button {
+    flex: 1 0 auto;
+    min-width: 30px;
+    min-height: 36px;
+    padding-inline: 6px;
+    font: bold 13px var(--mono);
+  }
 }
-@media (max-width:850px){
-  .touch-practice{display:grid;gap:10px;margin-bottom:12px}
-  .touch-current{padding:12px;min-width:0}
-  .touch-current h2{font-size:16px;margin:6px 0 8px;overflow-wrap:anywhere}
-  .touch-mission-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .touch-mission-heading .tag{font-size:11px}
-  .touch-mission-heading .small{white-space:nowrap}
-  .touch-mission-actions{display:flex;gap:8px;margin-top:8px}
-  .touch-mission-actions button{padding:6px 12px;min-height:36px;font-size:13px}
-  .touch-mission-actions button[hidden]{display:none}
-  .touch-tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;gap:4px;background:#121e30;border:1px solid var(--line);border-radius:12px}
-  .touch-tabs button{min-height:42px;border-color:transparent;background:transparent}
-  .touch-tabs button[aria-pressed=true]{background:#2b4662;color:#d9f4ff;border-color:#587fa4;font-weight:700}
-  #practiceScreen[data-pane=terminal] #tasks,#practiceScreen[data-pane=missions] #terminalPane{display:none}
-  .layout.practice-layout{display:grid;grid-template-columns:minmax(0,1fr)}
-  .practice-layout .terminal{min-height:0}
-  .practice-layout .termcontent{height:clamp(170px,calc(var(--visible-height,100dvh) - 370px),460px);font-size:14px;padding:12px}
-  .inputline input{font-size:16px}
-  .termbottom>.small{display:none}
-  .term-actions{width:100%;display:flex;gap:8px}
-  .term-actions button{flex:1;min-height:44px;font-size:13px}
-  .touch-keys button{min-height:36px;font-size:13px}
-  .touch-nav{position:fixed;z-index:4;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:#121e30f7;border-top:1px solid var(--line);padding:6px 6px calc(7px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 22px #0004}
-  .touch-nav button,.touch-nav a{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;min-width:0;min-height:46px;background:transparent;border:0;border-radius:9px;text-decoration:none;color:var(--muted);padding:4px 1px;font-size:10px;line-height:1.2}
-  .touch-nav [aria-current=page]{background:#243c56;color:#94d8ff}
-  .shell:has(.touch-nav){padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
-  #quickGuide{display:none}
-  .shell:has(.touch-nav)>header .headright{display:none}
-  .shell:has(.touch-nav)>header{margin-bottom:12px}
-  .shell:has(.touch-nav)>header>div:first-child>p{font-size:12px;line-height:1.4;margin-top:7px}
-  .keyboard-open .touch-nav{display:none}
-  .keyboard-open .shell:has(.touch-nav){padding-bottom:12px}
-  .keyboard-open .practice-layout .termcontent{height:clamp(130px,calc(var(--visible-height,100dvh) - 190px),300px)}
-  .keyboard-open .touch-current{display:none}
-  .keyboard-open .shell:has(.touch-nav)>header{display:none}
+@media (max-width: 850px) {
+  .shell { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+  .topbar { justify-content: center; }
+  .topbar .links, .terminal-heading, #quickGuide { display: none; }
+  .touch-practice { display: block; }
+  .touch-current .section-heading { flex-wrap: nowrap; margin-bottom: 4px; color: var(--muted); }
+  #touchCount { flex: none; }
+  #touchMission { font-size: 16px; overflow-wrap: anywhere; }
+  .touch-current .track { margin-top: 7px; }
+  .touch-toolbar, .touch-tabs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  .touch-toolbar { margin: 5px 0 8px; }
+  .touch-tabs { margin-right: auto; }
+  .touch-tabs [aria-pressed=true], .touch-nav [aria-current=page] {
+    color: #000;
+    font-weight: bold;
+    text-decoration: none;
+  }
+  .practice-layout { grid-template-columns: minmax(0, 1fr); }
+  #practiceScreen[data-pane=terminal] #tasks,
+  #practiceScreen[data-pane=missions] #terminalPane,
+  #practiceScreen[data-pane=missions] #touchHint { display: none; }
+  .termcontent { height: clamp(150px, calc(var(--visible-height, 100dvh) - 460px), 410px); padding: 10px; }
+  #cmd { font-size: 16px; }
+  .term-actions { width: 100%; }
+  .term-actions button { min-height: 42px; flex: 1; }
+  .terminal-info p:first-child { display: none; }
+  .missiontitle { display: flex; align-items: center; }
+  .touch-nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    background: white;
+    padding: 4px 2px calc(5px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--edge);
+  }
+  .touch-nav button, .touch-nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    min-height: 46px;
+    border: 0;
+    padding: 2px 0;
+    font-size: 11px;
+    background: white;
+    color: var(--link);
+    text-decoration: underline;
+  }
+  .touch-nav :is(button, a):active { background: var(--surface); }
+  .keyboard-open .touch-nav, .keyboard-open .touch-current, .keyboard-open .topbar { display: none; }
+  .keyboard-open .shell { padding-block: 4px; }
+  .keyboard-open .termcontent { height: clamp(110px, calc(var(--visible-height, 100dvh) - 250px), 290px); }
 }
-@media (min-width:650px) and (max-width:1180px){#homeScreen #levels{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:649px){
-  #homeScreen #levels{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-  #levels .level-card{min-height:176px;padding:11px;gap:7px;border-radius:12px}
-  #levels .level-card.available{padding:10px}
-  #levels .level-card .num{width:29px;height:29px;min-width:29px;font-size:13px;border-radius:8px}
-  #levels .level-state{font-size:10px;line-height:1.2;overflow-wrap:anywhere}
-  #levels .leveltext{font-size:14px;line-height:1.25}
-  #levels .level-description{display:none}
-  #levels .card-progress{margin-top:auto;gap:4px}
-  #levels .level-meta,#levels .level-percent{font-size:10px}
-  #levels .card-action{font-size:11px;padding:7px 3px;min-height:30px}
-  #homeScreen .home-intro{margin:17px 0 12px;gap:10px}
-  #homeScreen .home-intro h2{font-size:24px}
-  #homeScreen .home-intro p{font-size:13px}
-  .home-intro #continueBtn{min-height:44px}
-  .stats .stat span{font-size:11px}
-  .stats .stat strong{font-size:19px}
-  .guide-page .guide-filters input,.guide-page .guide-filters select{font-size:16px;min-height:44px}
-  .guide-page .copy-command{min-height:40px}
+@media (max-width: 530px) {
+  .shell { padding-top: 12px; }
+  .topbar { margin-bottom: 10px; }
+  .touch-keys { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .touch-keys button { min-width: 0; padding: 0; }
+  .touch-keys [data-key=ControlC] { grid-column: span 2; }
+  #fullscreenBtn { min-width: var(--control); }
+  #fullscreenBtn span { display: none; }
 }
-@media (max-width:340px){#levels .level-percent{display:none}.touch-nav button,.touch-nav a{font-size:9px}}
-@media (hover:none){#levels .level-card:not(:disabled):hover{transform:none}}
-@media (prefers-reduced-motion:reduce){.welcome-dialog[open],.welcome-content img{animation:none!important}}
+@media (max-width: 355px) {
+  .touch-tabs, .touch-toolbar { column-gap: 9px; }
+  .touch-nav button, .touch-nav a { font-size: 10px; }
+}

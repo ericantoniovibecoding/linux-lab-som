@@ -67,6 +67,7 @@
     if (value) refreshMission();
     button.setAttribute('aria-pressed', String(value));
     label.textContent = value ? 'Salir de pantalla completa' : 'Pantalla completa';
+    button.setAttribute('aria-label', label.textContent + ' de la terminal');
     button.title = value ? 'Salir de pantalla completa (Esc)' : 'Pantalla completa';
     icon.setAttribute('d', value ? collapseIcon : expandIcon);
     if (restoreFocus && !screen.hidden && !document.getElementById('nanoOverlay')) {

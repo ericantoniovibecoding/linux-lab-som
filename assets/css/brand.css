@@ -1,4 +1,0 @@
-/* Identidad visual de Linux Lab. No modifica la distribución de niveles. */
-.brand-title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.brand-title img{display:block;width:46px;height:46px;flex:0 0 46px}
-@media(max-width:540px){.brand-title{gap:9px}.brand-title img{width:38px;height:38px;flex-basis:38px}}

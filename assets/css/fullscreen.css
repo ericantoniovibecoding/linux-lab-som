@@ -1,92 +1,54 @@
-/* Terminal ampliada: los mismos nodos, controles y estado de la sesión. */
-.termbar { gap: 8px; }
-#termTitle { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.termbar-actions { display: flex; flex: none; align-items: center; gap: 6px; }
-#fullscreenBtn { display: inline-flex; align-items: center; gap: 5px; }
-#fullscreenBtn svg { flex: none; }
+/* La API nativa y la vista ampliada usan la misma terminal. */
 body.terminal-fullscreen { overflow: hidden; }
-body.terminal-fullscreen .shell > :not(#practiceScreen):not(#announcer),
-body.terminal-fullscreen #practiceScreen .touch-practice,
-body.terminal-fullscreen #tasks,
-body.terminal-fullscreen #terminalPane > .panel { display: none; }
-body.terminal-fullscreen .shell { max-width: none; padding: 0; }
-body.terminal-fullscreen #practiceScreen { animation: none; }
-body.terminal-fullscreen #terminalPane {
+.terminal-fullscreen .shell > :not(#practiceScreen):not(#announcer),
+.terminal-fullscreen .touch-practice,
+.terminal-fullscreen #tasks,
+.terminal-fullscreen .terminal-heading,
+.terminal-fullscreen .terminal-info { display: none; }
+.terminal-fullscreen .shell { max-width: none; padding: 0; }
+.terminal-fullscreen #terminalPane {
   position: fixed;
   inset: var(--fullscreen-top, 0px) 0 auto;
   height: 100vh;
   height: var(--visible-height, 100dvh);
   display: flex;
   flex-direction: column;
-  gap: 0;
   overflow: auto;
   overscroll-behavior: contain;
-  z-index: 4; /* El editor nano simulado conserva su capa superior (5). */
-  background: var(--bg);
+  z-index: 4;
+  background: white;
   padding: max(8px, env(safe-area-inset-top, 0px))
            max(8px, env(safe-area-inset-right, 0px))
            max(8px, env(safe-area-inset-bottom, 0px))
            max(8px, env(safe-area-inset-left, 0px));
 }
-body.terminal-fullscreen #terminal {
+.terminal-fullscreen #terminal {
   display: flex;
   flex-direction: column;
   flex: 1 0 100px;
   min-height: 100px;
-  box-shadow: none;
 }
-body.terminal-fullscreen .termbar,
-body.terminal-fullscreen .touch-keys,
-body.terminal-fullscreen .termbottom { flex: none; }
-body.terminal-fullscreen #termcontent {
+.terminal-fullscreen .termbar,
+.terminal-fullscreen .touch-keys,
+.terminal-fullscreen .termbottom { flex: none; }
+.terminal-fullscreen #termcontent {
   flex: 1 1 auto;
   height: auto;
   min-height: 0;
   overscroll-behavior: contain;
 }
-@media (max-width: 600px) {
-  .termbar .dots { display: none; }
-  .termbar-actions button { min-height: 38px; }
-  #fullscreenBtn { font-size: 11px; }
-}
-
-/* Misión visible dentro de la vista ampliada, sin volver al panel lateral. */
 .fullscreen-mission {
   flex: none;
-  min-width: 0;
   max-height: 45%;
   overflow: auto;
   overscroll-behavior: contain;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--orange);
-  border-radius: var(--radius);
-  padding: 9px 12px;
   margin-bottom: 8px;
 }
-.fullscreen-mission-meta,
-.fullscreen-mission-main {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 5px 12px;
-}
-.fullscreen-mission-meta { margin-bottom: 4px; }
-.fullscreen-mission-main h2 {
-  flex: 1 1 220px;
-  min-width: 0;
-  overflow-wrap: anywhere;
-  font-size: clamp(14px, 2vw, 18px);
-  line-height: 1.35;
-  margin: 0;
-}
-.fullscreen-mission-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-.fullscreen-mission-actions button { padding: 5px 9px; font-size: 13px; min-height: 36px; }
-.fullscreen-mission .track { margin-top: 6px; height: 4px; }
-#fullscreenHintText { margin: 6px 0 0; overflow-wrap: anywhere; }
+.fullscreen-mission .section-heading { margin-bottom: 4px; }
+.fullscreen-mission-main { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.fullscreen-mission-main h2 { flex: 1 1 220px; min-width: 0; }
+.fullscreen-mission .track { margin-top: 6px; }
 @media (max-width: 600px) {
-  .fullscreen-mission { padding: 7px 9px; }
-  .fullscreen-mission-actions button { min-height: 40px; }
-  body.terminal-fullscreen #fullscreenBtn span { display: none; }
+  .fullscreen-mission-main h2 { font-size: 16px; }
+  .terminal-fullscreen #fullscreenBtn span { display: none; }
 }

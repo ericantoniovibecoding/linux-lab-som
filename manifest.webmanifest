@@ -6,11 +6,11 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#201b24",
-  "theme_color": "#201b24",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
-      "src": "assets/img/logo.svg?v=ubuntu1",
+      "src": "assets/img/logo.svg?v=7",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

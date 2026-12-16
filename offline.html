@@ -1,7 +1,36 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#201b24"><meta name="robots" content="noindex"><title>Sin conexión · Linux Lab</title><style>:root{color-scheme:dark;--bg:#201b24;--panel:#302932;--line:#534953;--text:#f6f1f3;--muted:#c9bec6;--orange:#ffac8c;--green:#a4d5a2}*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:var(--bg);color:var(--text);font:16px/1.6 Ubuntu,system-ui,sans-serif;padding:24px}main{width:min(100%,650px)}.brand{font-size:13px;font-weight:650;letter-spacing:.1em;color:var(--orange);display:flex;align-items:center;gap:12px}.brand svg{flex:none}h1{font-size:clamp(38px,9vw,66px);line-height:1.1;margin:18px 0 12px;letter-spacing:-.04em}p{color:var(--muted);margin:10px 0}.terminal{margin:24px 0;background:#300a24;border:1px solid #79586c;border-radius:6px;overflow:hidden}.bar{background:#39333b;padding:8px 14px;display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}.dot{width:9px;height:9px;border-radius:50%;background:#e95420}.dot:nth-child(2),.dot:nth-child(3){background:#a396a0}.bar span:last-child{margin-left:auto}.lines{padding:18px;font:14px/1.75 "Ubuntu Mono",Consolas,monospace;overflow-wrap:anywhere}.prompt{color:var(--green)}.error{color:var(--orange)}.cursor{display:inline-block;background:var(--green);width:8px;height:1em;vertical-align:middle;animation:blink 1.2s steps(1,end) 3}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.actions a,.actions button{font:600 14px/1.4 Ubuntu,system-ui,sans-serif;text-decoration:none;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 18px;cursor:pointer;min-height:44px}.actions .primary{background:#b83d12;border-color:#e95420;color:#fff}.actions a:hover,.actions button:hover{border-color:var(--orange)}.actions :focus-visible{outline:2px solid var(--orange);outline-offset:3px}.small{font-size:12px;margin-top:24px}.actions :active{box-shadow:0 0 12px #e9542088}.brand,.terminal,h1,.actions{animation:appear .24s ease-out}@keyframes appear{from{opacity:0}to{opacity:1}}@keyframes blink{50%{opacity:0}}@media(max-width:480px){body{padding:18px}.actions>*{flex:1 1 100%;text-align:center}.lines{font-size:13px}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style></head>
-<body><main><div class="brand"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" rx="6" fill="#300a24" stroke="#ffac8c"/><path d="m9 13 7 7-7 7" stroke="#ffac8c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 27h10" stroke="#a4d5a2" stroke-width="2.5" stroke-linecap="round"/></svg> LINUX LAB · SOM · UT4</div><h1>Sin conexión</h1>
-<p>Hasta la terminal necesita descansar de la red. Esta página no está disponible sin conexión.</p>
-<div class="terminal" aria-label="Terminal simulada"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>alumno@som: ~</span></div><div class="lines"><div><span class="prompt">alumno@som:~$</span> ping -c 1 linux-lab</div><div class="error">Error: no hay conexión con el servidor.</div><div><span class="prompt">alumno@som:~$</span> echo "El progreso sigue aquí"</div><div>El progreso sigue aquí</div><div><span class="prompt">alumno@som:~$</span> <span class="cursor" aria-hidden="true"></span></div></div></div>
-<p>Si el laboratorio ya está guardado en la caché, puedes volver a practicar sin Internet. Tu progreso permanece en este navegador.</p>
-<div class="actions"><a class="primary" href="/linux-lab-som/">cd ~ · Volver a Linux Lab</a><button id="retry" type="button">Reintentar conexión</button></div><p class="small">Modo sin conexión · Linux Lab</p></main><script>document.getElementById("retry").addEventListener("click",()=>location.reload());</script></body></html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex">
+  <title>Sin conexión · Linux Lab</title>
+  <link rel="icon" type="image/svg+xml" href="/linux-lab-som/assets/img/logo.svg?v=7">
+  <link rel="stylesheet" href="/linux-lab-som/assets/css/styles.css?v=7">
+</head>
+<body class="status-page">
+  <main>
+    <div class="topbar">
+      <h1>Sin conexión</h1>
+      <small>Linux Lab · SOM · UT4</small>
+    </div>
+    <p>Esta página no está disponible sin conexión.</p>
+    <div class="terminal" role="group" aria-label="Terminal simulada">
+      <div class="termbar">alumno@som: ~</div>
+      <div class="termcontent">
+        <div><span class="prompt">alumno@som:~$</span> ping -c 1 linux-lab</div>
+        <div class="error">Error de conexión con el servidor.</div>
+      </div>
+    </div>
+    <p>Si ya has abierto el laboratorio en este navegador, puedes seguir practicando con la copia guardada.</p>
+    <nav class="links" aria-label="Opciones">
+      <a href="/linux-lab-som/">Volver a Linux Lab</a>
+      <button id="retry" class="link">Reintentar conexión</button>
+    </nav>
+  </main>
+  <script>
+    document.getElementById('retry').addEventListener('click', () => location.reload());
+  </script>
+</body>
+</html>

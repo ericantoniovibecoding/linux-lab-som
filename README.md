@@ -1,81 +1,111 @@
-# Linux Lab – SOM
+<div align="center">
 
-<img src="assets/img/logo.svg" alt="Logotipo de Linux Lab" width="72" height="72">
+<img src="assets/img/logo.svg" width="48" height="48" alt="">
 
-![HTML5](https://img.shields.io/badge/HTML5-estático-e34f26?logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-responsive-1572b6?logo=css3)
-![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-f7df1e?logo=javascript&logoColor=black)
-![Misiones](https://img.shields.io/badge/misiones-156-22c55e)
-![Licencia del material](https://img.shields.io/badge/material-CC%20BY--SA%204.0-7258b5)
+# Linux Lab · SOM
 
-Laboratorio interactivo de terminal Linux para practicar la UT4 de Sistemas Operativos Monopuesto (0222). El objetivo es aprender a buscar y utilizar órdenes, no memorizarlas. No requiere Ubuntu, acceso a una consola real, cuentas ni servidor de aplicaciones.
+Practica Linux en una terminal simulada con **24 niveles**, **156 misiones** y **2 simulacros de examen**.
 
-> **Aviso de uso educativo**
->
-> Este proyecto no oficial ha sido desarrollado exclusivamente con fines educativos y de estudio personal, como herramienta complementaria para practicar los contenidos del módulo de Sistemas Operativos Monopuesto (SOM) y preparar sus exámenes.
->
-> Está inspirado en los materiales y ejercicios originales de Raúl Ibáñez. No pretende sustituir el material docente ni atribuirse su autoría. No existe afiliación oficial con el proyecto original.
+[**Abrir Linux Lab**](https://ericantoniovibecoding.github.io/linux-lab-som/) · [Guía de comandos](https://ericantoniovibecoding.github.io/linux-lab-som/guia.html) · [Usarlo en local](#uso-en-local) · [Informar de un problema](https://github.com/ericantoniovibecoding/linux-lab-som/issues)
 
-## Uso
+<p>
+  <img src="https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/html5/html5-original.svg" width="30" height="30" alt="HTML5" title="HTML5">
+  <img src="https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/css3/css3-original.svg" width="30" height="30" alt="CSS3" title="CSS3">
+  <img src="https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/javascript/javascript-original.svg" width="30" height="30" alt="JavaScript" title="JavaScript">
+  <img src="https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/json/json-original.svg" width="30" height="30" alt="JSON" title="JSON">
+  <img src="https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/python/python-original.svg" width="30" height="30" alt="Python" title="Python">
+  <img src="https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/playwright/playwright-original.svg" width="30" height="30" alt="Playwright" title="Playwright">
+  <img src="https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/git/git-original.svg" width="30" height="30" alt="Git" title="Git">
+  <img src="https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/github/github-original.svg" width="30" height="30" alt="GitHub" title="GitHub Pages">
+  <img src="https://raw.githubusercontent.com/devicons/devicon/v2.17.0/icons/githubactions/githubactions-original.svg" width="30" height="30" alt="GitHub Actions" title="GitHub Actions">
+</p>
 
-- Sitio previsto de GitHub Pages: https://ericantoniovibecoding.github.io/linux-lab-som/ (disponible cuando se active Pages).
-- Descarga el repositorio y abre `index.html` en un navegador moderno. También puedes iniciar un servidor local con `python -m http.server 8000` y abrir http://localhost:8000.
-- En la pantalla de inicio, organizada en tarjetas adaptables, selecciona el nivel disponible o pulsa **Continuar nivel**. Completa todas las misiones para desbloquear el siguiente nivel. La terminal y las tareas se muestran sin barra lateral de niveles. Pulsa **Inicio** para repasar los niveles ya desbloqueados. La [guía de comandos](guia.html) se abre en una pestaña independiente, con búsqueda, filtros por categoría y copia al portapapeles. Puedes consultarla durante los simulacros sin perder la misión abierta. El modo libre no modifica los resultados de las misiones. El botón **Pantalla completa** de la barra de la terminal amplía el espacio de trabajo sin perder la sesión; vuelve con el mismo botón o con Esc. Se usa la pantalla completa del navegador cuando está disponible y una vista ampliada en caso contrario. Las teclas táctiles siguen accesibles. En pantalla completa, una barra superior muestra el nivel, el enunciado de la misión actual, el progreso, una pista opcional y el avance a la siguiente misión o nivel cuando corresponda.
+</div>
 
-- La bienvenida cambia automáticamente según el progreso. En móviles, usa la navegación inferior, las vistas Terminal/Misiones y las teclas táctiles. En tablets horizontales, la terminal y las tareas se muestran juntas. El manifiesto y el service worker permiten instalación y uso sin conexión en navegadores compatibles, después de una primera carga correcta por HTTPS.
+Linux Lab es una herramienta de estudio para la UT4 de **Sistemas Operativos Monopuesto (0222)**. Puedes practicar desde un ordenador, una tableta o un móvil, sin cuenta y sin instalar Linux.
 
-Si una ruta no existe, GitHub Pages muestra `404.html`. Si la conexión falla, el service worker sirve el contenido guardado o `offline.html`. La primera visita debe realizarse con conexión y la caché debe haberse instalado correctamente.
+## Tu primera misión
 
-## Diseño
+1. Pulsa **Empezar** para abrir el nivel *Primer contacto*. La primera misión te pide averiguar tu nombre de usuario.
+2. Escribe `whoami` en la terminal y pulsa **Intro** o **Ejecutar**. Verás `alumno` y la marca de misión completada.
+3. Elige la siguiente tarea. Al completar todas las misiones del nivel se desbloquea el siguiente.
 
-Interfaz propia inspirada en Ubuntu: berenjena, naranja, superficies planas, tipografía del sistema y controles táctiles. No es un producto oficial de Ubuntu ni de Canonical.
+| Si quieres… | Usa |
+| --- | --- |
+| Retomar el curso o repasar | **Continuar** o **Ver todos los niveles** en la bienvenida. |
+| Resolver una duda | **Pista** muestra una orientación. **Ver orden** escribe una solución en la terminal para que puedas probarla. |
+| Consultar una orden | La **Guía de comandos** se abre en otra pestaña. Busca entre 128 referencias, filtra por una de las 10 categorías y pulsa **Copiar**. |
+| Probar comandos sin cambiar tu puntuación | **Práctica libre**. |
+| Ampliar la terminal | **Pantalla completa** mantiene la misión, la pista y el progreso a la vista. Pulsa **Esc** o el mismo botón para salir. |
 
-## Características
+En pantallas pequeñas, alterna entre **Terminal** y **Misiones**. El teclado auxiliar incluye las flechas del historial, **Tab**, **Ctrl+C** y símbolos frecuentes.
 
-24 niveles con desbloqueo progresivo y pantalla de inicio, 156 misiones, simulacros de examen, terminal ficticia, validación automática, pistas y soluciones, guía buscable, autocompletado con Tab, historial con flechas, estadísticas y progreso local. Las operaciones de paquetes, red, GRUB y archivos son simuladas. El progreso se guarda únicamente en el navegador; no se recopilan datos ni se solicitan contraseñas reales.
+<details>
+<summary><strong>Atajos de teclado</strong></summary>
 
-## Estructura
+| Tecla | Acción |
+| --- | --- |
+| Intro | Ejecutar la orden escrita. |
+| Tab | Completar una orden o un nombre de archivo. |
+| ↑ / ↓ | Recorrer el historial de la sesión. |
+| Ctrl+C | Interrumpir la orden actual. |
+| Ctrl+L | Limpiar la salida de la terminal. |
+| q | Salir del visor de ayuda o de archivos. |
+| Ctrl+O / Ctrl+X | Guardar y salir del editor nano simulado o salir sin guardar. |
 
-```text
-index.html             Interfaz del simulador
-guia.html              Guía de comandos independiente
-assets/css/styles.css  Tema y diseño adaptable
-assets/css/level-cards.css  Cuadrícula de tarjetas de niveles
-assets/js/missions.js  Niveles, misiones y guía
-assets/js/app.js       Motor y controles
-assets/js/guide.js     Búsqueda, filtros y copia de comandos
-tests/                Pruebas de regresión
-README.md              Documentación
-LICENSE.md             Licencias y atribución
-```
+</details>
 
-## Captura de pantalla
+## Qué se simula y qué se guarda
 
-![Linux Lab V5: panel de misiones y terminal simulada](docs/captura.webp)
+El [simulador](assets/js/app.js) interpreta las órdenes previstas en los [ejercicios y la guía](assets/js/missions.js). Recrea una sesión de Bash en Ubuntu, con archivos, usuarios, procesos, red, paquetes APT, el editor nano y ajustes de GRUB. Las órdenes se procesan en el navegador. No modifican tu equipo ni solicitan contraseñas reales.
 
-Captura histórica de la V5 durante las pruebas en Chromium (miniatura). Puedes generar una imagen a tamaño completo ejecutando la prueba de regresión.
+- **Progreso.** El navegador guarda las misiones completadas y el nivel desbloqueado en ese dispositivo y perfil. El historial y los cambios de la máquina simulada duran solo durante la sesión. Si borras los datos del sitio o pulsas **Reiniciar progreso** y confirmas, perderás el avance guardado.
+- **Sin conexión.** Abre el sitio con Internet por HTTPS la primera vez. Una vez instalada la caché, puedes volver a abrir el laboratorio y la guía sin conexión en navegadores compatibles. Si el navegador ofrece la opción de instalar la aplicación, puedes abrirla en una ventana independiente.
 
-## Pruebas
+## Tecnologías
 
-Para ejecutar la batería de regresión en Chromium (requiere Python y Playwright, solo para desarrollo):
+La aplicación es estática. Funciona sin servidor de aplicaciones, base de datos externa, frameworks ni paso de compilación.
+
+| Tecnología | Función en Linux Lab |
+| --- | --- |
+| HTML5 y WAI-ARIA | La [interfaz](index.html) y la [guía](guia.html) utilizan secciones, diálogos, tablas, barras de progreso y avisos para lectores de pantalla. |
+| CSS, Grid, Flexbox y consultas de medios | Los [estilos](assets/css/styles.css) definen tipografía, enlaces y controles. La [cuadrícula de niveles](assets/css/level-cards.css), los [controles táctiles](assets/css/touch.css) y la [vista ampliada](assets/css/fullscreen.css) se adaptan al espacio disponible. |
+| SVG | El [icono](assets/img/logo.svg), los estados de los niveles y los controles se dibujan con gráficos vectoriales. |
+| JavaScript, DOM y eventos de teclado y puntero | El [motor](assets/js/app.js) interpreta órdenes, valida resultados y actualiza la sesión. La [guía](assets/js/guide.js) busca y filtra las referencias. |
+| Web Storage (`localStorage`) y JSON | Conservan las misiones resueltas y los niveles desbloqueados entre visitas. |
+| Clipboard API | Copia comandos desde la guía. Si el navegador restringe el acceso, puedes seleccionar el texto manualmente. |
+| Fullscreen API, Visual Viewport, `matchMedia` y `MutationObserver` | Sincronizan la [pantalla completa](assets/js/fullscreen.js) y la [vista móvil](assets/js/touch.js) con la misión activa, el tamaño visible y el teclado virtual. |
+| Web App Manifest y Service Worker | El [manifiesto](manifest.webmanifest) describe la aplicación instalable. El [registro](assets/js/install.js) activa el servicio en HTTPS. |
+| Fetch API, Cache Storage y eventos de conexión | El [service worker](sw.js) guarda los recursos, distingue los [errores 404](404.html) de los [fallos de conexión](offline.html) y permite reutilizar la copia local. Un [aviso](assets/js/connection.js) indica cuándo estás sin red. |
+| Python 3, pip, Playwright y Chromium | Python ofrece un servidor local opcional. pip instala Playwright para ejecutar las [pruebas de navegador](tests/smoke.py) en Chromium. |
+| Git, GitHub y GitHub Pages | Git gestiona las versiones. GitHub aloja el código y publica la raíz de `main` mediante el flujo de Pages de GitHub Actions. El archivo [`.nojekyll`](.nojekyll) permite servir los archivos estáticos directamente. |
+
+La interfaz toma como referencia el diseño clásico de [Colorín](https://github.com/ericantoniovibecoding/Colorin./). Los iconos de tecnologías del README proceden de [Devicon](https://github.com/devicons/devicon/tree/v2.17.0).
+
+## Uso en local
+
+Descarga el repositorio y abre `index.html`. Para usar un servidor local con Python, ejecuta este comando desde la carpeta del proyecto.
 
 ```bash
-python -m pip install playwright
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Abre [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Esta vista por HTTP permite practicar. El registro del servicio sin conexión requiere HTTPS en esta aplicación.
+
+### Pruebas
+
+Para probar la interfaz en Chromium, ejecuta estos comandos desde la raíz del proyecto.
+
+```bash
+python -m pip install -r tests/requirements.txt
 python -m playwright install chromium
 python tests/smoke.py
 ```
 
-La prueba recorre las 156 misiones de los 24 niveles y verifica validación, controles, búsqueda, historial, autocompletado, modo libre, reinicio y restauración del progreso con un almacenamiento de prueba. Comprueba el diseño a 390, 768 y 1440 píxeles y genera capturas reales en `tests/captura.png` y `tests/inicio.png`. También comprueba el desbloqueo de los 24 niveles y la navegación entre inicio y práctica. No ejecuta órdenes reales del sistema.
+La prueba recorre las 156 misiones con almacenamiento de prueba. Comprueba el desbloqueo, la restauración del progreso, las pistas, el historial, la guía, el modo libre, la pantalla completa y los controles móviles. Revisa varios anchos entre 320 y 1440 píxeles y genera `tests/captura.png` y `tests/inicio.png`. Puedes indicar una instalación existente mediante la variable de entorno `CHROMIUM_PATH`.
 
-Resultado de la V6: **156/156 misiones verificadas, 0 errores JavaScript**. V6.1 añade comprobaciones de la cuadrícula a cuatro resoluciones; ejecución pendiente. La prueba usa Chromium; Firefox y Safari quedan pendientes de comprobar.
+## Créditos y licencias
 
-## Créditos
+Proyecto educativo no oficial de estudio personal, inspirado en los [materiales de Raúl Ibáñez](https://github.com/raulibanez/sistemas-operativos-monopuesto) y en su [sitio educativo](https://raulibanez.github.io/sistemas-operativos-monopuesto/). Complementa el material docente y no tiene afiliación oficial con su autor, Ubuntu ni Canonical.
 
-- Raúl Ibáñez ([perfil](https://github.com/raulibanez)): autor del [material docente original](https://github.com/raulibanez/sistemas-operativos-monopuesto) y de su [sitio educativo](https://raulibanez.github.io/sistemas-operativos-monopuesto/).
-- Linux Lab – SOM: simulación independiente desarrollada a partir de la V4, con misiones de práctica propias, reorganización de código y mejoras de interfaz y validación. No es una copia del motor original.
-
-Los materiales educativos adaptados se atribuyen al autor y se distribuyen bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). El repositorio original diferencia los materiales de su software, que cuenta con licencia MIT. Consulta [LICENSE.md](LICENSE.md) para más detalles.
-
-## Publicación
-
-En **Settings → Pages**, elige **Deploy from a branch**, rama `main` y carpeta `/ (root)`, y pulsa Save. No es necesario compilar ni instalar dependencias para usar la aplicación.
+Linux Lab reorganiza las misiones de la V4 e incorpora ejercicios, un simulador, validación e interfaz propios. El material educativo adaptado se distribuye bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es) y el código propio bajo MIT. Consulta [LICENSE.md](LICENSE.md) para ver la atribución y las condiciones completas.

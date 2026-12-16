@@ -4,56 +4,68 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Guía de comandos · Linux Lab SOM</title>
-  <meta name="description" content="Consulta rápida de los comandos de Linux Lab SOM UT4">
-  <link rel="stylesheet" href="assets/css/styles.css">
-  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg?v=ubuntu1"><link rel="stylesheet" href="assets/css/brand.css">
-<link rel="stylesheet" href="assets/css/motion.css?v=1">
-<link rel="stylesheet" href="assets/css/touch.css?v=2"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#201b24"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="stylesheet" href="assets/css/ubuntu.css?v=2"><style>.connection-notice{margin:0 0 14px;padding:10px 14px;border:1px solid #79586c;border-left:3px solid #e95420;border-radius:6px;background:#302932;color:#f6f1f3;font-size:13px}.connection-notice[hidden]{display:none}</style></head>
+  <meta name="description" content="Consulta rápida de los comandos de Linux Lab SOM UT4.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg?v=7">
+  <link rel="stylesheet" href="assets/css/styles.css?v=7">
+</head>
 <body>
   <main class="shell guide-page">
-    <header>
-      <div>
-        <div class="eyebrow">SOM · UT4 · Consulta rápida</div>
-        <h1 class="brand-title"><img src="assets/img/logo.svg?v=ubuntu1" width="46" height="46" alt="" aria-hidden="true">Guía de comandos</h1>
-        <p>Busca una orden o su significado y cópiala para usarla en la terminal simulada.</p>
-        <p class="small">Vuelve a la pestaña del simulador para continuar: tu misión y la terminal se mantienen abiertas.</p>
-      </div>
-      <a class="guide-link" href="index.html">Abrir Linux Lab</a>
-    </header><p id="connectionNotice" class="connection-notice" role="status" hidden><strong>Modo sin conexión.</strong> Puedes seguir practicando con el contenido guardado. Tu progreso se almacena en este navegador.</p>
-    <section class="panel guide" aria-label="Buscador de comandos">
-      <div class="guidehead guide-filters">
-        <label for="search">Buscar comando o significado</label>
-        <input type="search" class="search" id="search" placeholder="Ej. archivos ocultos, núcleo, fecha…" autocomplete="off">
-        <label for="category">Categoría</label>
-        <select id="category"><option value="">Todas las categorías</option></select>
+    <header class="topbar">
+      <h1 class="brand"><img src="assets/img/logo.svg?v=7" width="24" height="24" alt="">Guía de comandos</h1>
+      <a href="index.html">Abrir Linux Lab</a>
+    </header>
+    <p id="connectionNotice" class="notice" role="status" hidden>
+      <strong>Modo sin conexión.</strong> Puedes seguir practicando con el contenido guardado.
+    </p>
+    <section aria-label="Buscador de comandos">
+      <p>Busca una orden o su significado. Puedes copiarla y volver a la pestaña del simulador para probarla.</p>
+      <div class="guide-filters">
+        <label for="search">Buscar comando o significado
+          <input type="search" id="search" placeholder="Ej. archivos ocultos, núcleo, fecha…" autocomplete="off">
+        </label>
+        <label for="category">Categoría
+          <select id="category"><option value="">Todas las categorías</option></select>
+        </label>
         <button id="clearSearch" type="button">Limpiar filtros</button>
       </div>
       <p class="small" id="resultCount" role="status" aria-live="polite"></p>
-      <div class="refs" id="refs"></div>
-      <p id="copyStatus" class="small" role="status" aria-live="polite"></p>
+      <div class="table-box" tabindex="0" role="region" aria-label="Resultados de la búsqueda">
+        <table aria-label="Referencias de comandos">
+          <thead>
+            <tr><th scope="col">Comando</th><th scope="col">Significado</th><th scope="col" class="category">Categoría</th><th scope="col">Acción</th></tr>
+          </thead>
+          <tbody id="refs"></tbody>
+        </table>
+      </div>
+      <p id="copyStatus" class="notice" role="status" aria-live="polite"></p>
     </section>
     <footer class="project-footer">
-  <button type="button" class="about-trigger" id="aboutBtn" aria-haspopup="dialog" aria-controls="aboutDialog">
-    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.5" r=".7" fill="currentColor"/></svg>
-    Acerca del proyecto
-  </button>
-</footer>
-<dialog id="aboutDialog" class="about-dialog" aria-labelledby="aboutTitle">
-  <div class="about-content">
-    <div class="about-heading">
-      <img src="assets/img/logo.svg?v=ubuntu1" width="48" height="48" alt="">
-      <div><div class="eyebrow">Linux Lab · SOM</div><h2 id="aboutTitle">Acerca del proyecto</h2></div>
-      <button type="button" class="about-close" id="aboutClose" aria-label="Cerrar información" autofocus>×</button>
-    </div>
-    <p class="about-lead"><strong>Proyecto no oficial de estudio personal.</strong></p>
-    <p>Inspirado en el material de <a href="https://github.com/raulibanez" target="_blank" rel="noopener noreferrer">Raúl Ibáñez</a> · <a href="https://github.com/raulibanez/sistemas-operativos-monopuesto" target="_blank" rel="noopener noreferrer">Repositorio original</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0 (material educativo)</a>.</p>
-    <p class="about-note">La terminal es una simulación: no ejecuta órdenes reales ni solicita contraseñas.</p>
-    <div class="about-actions"><a class="guide-link" href="https://ericantoniovibecoding.github.io/linux-lab-som/README.md" target="_blank" rel="noopener noreferrer">Documentación ↗</a><button type="button" class="primary" id="aboutAccept">Cerrar</button></div>
-  </div>
-</dialog>
+      <button type="button" class="link" id="aboutBtn" aria-haspopup="dialog" aria-controls="aboutDialog">Acerca del proyecto</button>
+    </footer>
+    <dialog id="aboutDialog" aria-labelledby="aboutTitle">
+      <div class="section-heading">
+        <h2 id="aboutTitle">Acerca de Linux Lab</h2>
+        <button type="button" id="aboutClose" aria-label="Cerrar información" autofocus>×</button>
+      </div>
+      <p><strong>Proyecto no oficial de estudio personal.</strong></p>
+      <p>Inspirado en el material de <a href="https://github.com/raulibanez" target="_blank" rel="noopener noreferrer">Raúl Ibáñez</a>
+        · <a href="https://github.com/raulibanez/sistemas-operativos-monopuesto" target="_blank" rel="noopener noreferrer">Repositorio original</a>
+        · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0 (material educativo)</a>.</p>
+      <p>La terminal es una simulación. No ejecuta órdenes reales ni solicita contraseñas.</p>
+      <div class="about-actions">
+        <a href="https://github.com/ericantoniovibecoding/linux-lab-som#readme" target="_blank" rel="noopener noreferrer">Documentación ↗</a>
+        <button type="button" id="aboutAccept">Cerrar</button>
+      </div>
+    </dialog>
   </main>
-  <script src="assets/js/missions.js"></script>
-  <script src="assets/js/guide.js"></script>
-<script src="assets/js/about.js?v=1"></script>
-<script src="assets/js/install.js?v=1"></script><script src="assets/js/button-glow.js?v=1"></script><script src="assets/js/connection.js?v=1"></script></body>
+  <script src="assets/js/missions.js?v=7"></script>
+  <script src="assets/js/guide.js?v=7"></script>
+  <script src="assets/js/about.js?v=7"></script>
+  <script src="assets/js/install.js?v=7"></script>
+  <script src="assets/js/connection.js?v=7"></script>
+</body>
 </html>
