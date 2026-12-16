@@ -79,25 +79,4 @@
     viewport.addEventListener('resize',onResize);viewport.addEventListener('scroll',onResize);
     terminal.addEventListener('focus',onResize);terminal.addEventListener('blur',onResize);onResize();
   }
-  const welcome=get('welcomeDialog');
-  function showWelcome() {
-    const n=levels.reduce((sum,_,i)=>sum+doneCount(i),0), all=n===total;
-    let next=levels.findIndex((_,i)=>i<=unlocked&&!levelDone(i));if(next<0)next=unlocked;
-    const percent=Math.round(n/total*100);
-    get('welcomeTitle').textContent=all?'¡Has completado Linux Lab!':n>0||unlocked>0?'¡Bienvenido de nuevo!':'¡Bienvenido a Linux Lab!';
-    get('welcomeText').textContent=all?'Puedes repasar cualquier nivel o practicar por tu cuenta.':n>0||unlocked>0?'Continúa desde la primera misión pendiente.':'Practica Linux en una terminal simulada con 24 niveles y 156 misiones.';
-    get('welcomeProgress').hidden=!(n>0||unlocked>0);
-    get('welcomeCount').textContent=n+' / '+total+' misiones';
-    get('welcomePercent').textContent=percent+'%';
-    get('welcomeBar').style.width=percent+'%';
-    get('welcomeNext').textContent=all?'24 niveles superados':'Nivel '+(next+1)+' · '+levels[next].title;
-    get('welcomeStart').textContent=all?'Repasar':n>0||unlocked>0?'Continuar':'Empezar';
-    get('welcomeStart').onclick=()=>{welcome.close();if(all)showHome();else get('continueBtn').click()};
-    get('welcomeBrowse').onclick=()=>{welcome.close();get('homeTitle').focus({preventScroll:true})};
-    get('welcomeFree').onclick=()=>{welcome.close();get('freeBtn').click()};
-    welcome.showModal();
-    welcome.scrollTop=0;
-  }
-  welcome.addEventListener('cancel',event=>{event.preventDefault();get('welcomeBrowse').click()});
-  showWelcome();
 })();

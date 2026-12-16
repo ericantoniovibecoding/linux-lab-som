@@ -26,16 +26,16 @@ Linux Lab es una herramienta de estudio para la UT4 de **Sistemas Operativos Mon
 
 ## Tu primera misión
 
-1. Pulsa **Empezar** para abrir el nivel *Primer contacto*. La primera misión te pide averiguar tu nombre de usuario.
+1. Al abrir Linux Lab verás directamente los 24 niveles. Pulsa **Empezar nivel 1** para abrir *Primer contacto*. La primera misión te pide averiguar tu nombre de usuario.
 2. Escribe `whoami` en la terminal y pulsa **Intro** o **Ejecutar**. Verás `alumno` y la marca de misión completada.
 3. Elige la siguiente tarea. Al completar todas las misiones del nivel se desbloquea el siguiente.
 
 | Si quieres… | Usa |
 | --- | --- |
-| Retomar el curso o repasar | **Continuar** o **Ver todos los niveles** en la bienvenida. |
+| Retomar el curso o repasar | Pulsa **Continuar nivel** para retomar la primera misión pendiente o elige un nivel desbloqueado en la lista. |
 | Resolver una duda | **Pista** muestra una orientación. **Ver orden** escribe una solución en la terminal para que puedas probarla. |
 | Consultar una orden | La **Guía de comandos** se abre en otra pestaña. Busca entre 128 referencias, filtra por una de las 10 categorías y pulsa **Copiar**. |
-| Probar comandos sin cambiar tu puntuación | **Práctica libre**. |
+| Probar comandos sin cambiar tu puntuación | **Práctica libre**. En móvil, abre **Más → Práctica libre**. |
 | Ampliar la terminal | **Pantalla completa** mantiene la misión, la pista y el progreso a la vista. Pulsa **Esc** o el mismo botón para salir. |
 
 En pantallas pequeñas, alterna entre **Terminal** y **Misiones**. El teclado auxiliar incluye las flechas del historial, **Tab**, **Ctrl+C** y símbolos frecuentes.

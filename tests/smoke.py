@@ -61,20 +61,11 @@ with sync_playwright() as p:
     page.on('dialog', lambda d: d.accept())
     load(page)
     page.wait_for_selector('.level-card')
-    assert page.locator('#welcomeDialog').is_visible()
-    assert page.locator('#welcomeTitle').inner_text() == '¡Bienvenido a Linux Lab!'
-    assert page.locator('#welcomeNext').inner_text() == 'Nivel 1 · Primer contacto'
-    assert page.locator('#welcomeDialog').evaluate('el => getComputedStyle(el).backgroundColor') == 'rgb(255, 255, 255)'
-    assert page.locator('#welcomeBrowse').evaluate('el => getComputedStyle(el).color') == 'rgb(0, 0, 204)'
-    assert page.locator('#welcomeStart').evaluate('el => getComputedStyle(el).borderRadius') == '0px'
-    for width,height in ((320,568),(390,844),(844,390),(768,1024),(1440,1000)):
-        page.set_viewport_size({'width':width,'height':height})
-        bounds=page.locator('#welcomeDialog').bounding_box()
-        assert abs(bounds['x'])<=1 and abs(bounds['y'])<=1
-        assert abs(bounds['width']-width)<=1 and abs(bounds['height']-height)<=1
-        assert page.locator('#welcomeDialog').evaluate('(el) => el.scrollWidth <= el.clientWidth+1')
-    page.set_viewport_size({'width':1440,'height':1000})
-    page.locator('#welcomeBrowse').click()
+    assert page.locator('dialog[open]').count() == 0
+    assert page.locator('#homeTitle').inner_text() == 'Elige tu nivel'
+    assert page.locator('#continueBtn').inner_text().startswith('Empezar nivel 1')
+    assert page.locator('#guideBtn').evaluate('el => getComputedStyle(el).color') == 'rgb(0, 0, 204)'
+    assert page.locator('#continueBtn').evaluate('el => getComputedStyle(el).borderRadius') == '0px'
     # Credits are accessible on demand, without altering saved progress.
     assert not page.locator('#aboutDialog').is_visible()
     page.locator('#aboutBtn').click()
@@ -91,8 +82,9 @@ with sync_playwright() as p:
     assert page.locator('.level-card:disabled').count() == 23
     assert page.locator('.level-card').count() == 24
     assert page.locator('#levels').evaluate("(el) => getComputedStyle(el).display") == 'grid'
-    for width, columns in ((320,2),(390,2),(768,3),(1024,3),(1440,4)):
-        page.set_viewport_size({'width':width,'height':1000})
+    for width, height, columns in ((320,568,2),(390,844,2),(844,390,3),(768,1024,3),(1024,768,3),(1440,1000,4)):
+        page.set_viewport_size({'width':width,'height':height})
+        assert page.locator('#levels').is_visible()
         assert page.locator('#levels').evaluate("(el) => getComputedStyle(el).gridTemplateColumns.split(' ').length") == columns
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
     page.set_viewport_size({'width':1440,'height':1000})
@@ -215,8 +207,8 @@ with sync_playwright() as p:
     page.on('pageerror',lambda error: errors.append(str(error)))
     page.on('dialog',lambda d:d.accept())
     load(page,saved)
-    assert page.locator('#welcomeTitle').inner_text() == '¡Has completado Linux Lab!'
-    page.locator('#welcomeBrowse').click()
+    assert page.locator('dialog[open]').count() == 0
+    assert page.locator('#continueBtn').inner_text().startswith('Repasar niveles')
     assert page.locator('#statDone').inner_text()=='156 / 156'
     assert page.locator('#homeScreen').is_visible()
     assert page.locator('.level-card:disabled').count() == 0
@@ -257,12 +249,15 @@ with sync_playwright() as p:
         page.set_viewport_size({'width':width,'height':1000})
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),f'Inicio: desbordamiento a {width}px'
     page.screenshot(path=str(ROOT/'tests'/'inicio.png'),animations='disabled')
-    # Mobile touch controls and returning-user welcome.
+    # Returning users also land on the level grid, with their progress intact.
     mobile = browser.new_page(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,reduced_motion='reduce')
     mobile.on('pageerror', lambda error: errors.append(str(error)))
     load(mobile, {'som-linuxlab-v1': json.dumps({'0:0': True})})
-    assert mobile.locator('#welcomeTitle').inner_text() == '¡Bienvenido de nuevo!'
-    mobile.locator('#welcomeStart').click()
+    assert mobile.locator('dialog[open]').count() == 0
+    assert mobile.locator('#levels').is_visible()
+    assert mobile.locator('#statDone').inner_text() == '1 / 156'
+    assert mobile.locator('#continueBtn').inner_text().startswith('Continuar nivel 1')
+    mobile.locator('#continueBtn').click()
     assert mobile.locator('#practiceScreen').is_visible()
     assert mobile.locator('#touchMission').inner_text() == levels[0]['tasks'][1][0]
     assert mobile.locator('#terminalPane').is_visible()
@@ -303,7 +298,8 @@ with sync_playwright() as p:
     free = browser.new_page(viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=True)
     free.on('pageerror', lambda error: errors.append(str(error)))
     load(free)
-    free.locator('#welcomeFree').click()
+    free.locator('#touchMore').click()
+    free.locator('#touchFree').click()
     assert free.locator('#terminalPane').is_visible()
     run(free, 'whoami')
     assert free.locator('#statDone').inner_text() == '0 / 156'

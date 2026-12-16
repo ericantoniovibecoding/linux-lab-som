@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='linux-lab-classic-v7.1';
+const CACHE='linux-lab-classic-v7.2';
 const ASSETS=[
   './', './index.html', './guia.html', './404.html', './offline.html',
   './manifest.webmanifest', './assets/img/logo.svg?v=7',
@@ -7,7 +7,7 @@ const ASSETS=[
   './assets/css/touch.css?v=7', './assets/css/fullscreen.css?v=7',
   './assets/js/missions.js?v=7', './assets/js/app.js?v=7',
   './assets/js/guide.js?v=7', './assets/js/about.js?v=7',
-  './assets/js/touch.js?v=7', './assets/js/fullscreen.js?v=7',
+  './assets/js/touch.js?v=7.2', './assets/js/fullscreen.js?v=7',
   './assets/js/install.js?v=7', './assets/js/connection.js?v=7'
 ];
 const urls=new Set(ASSETS.map(path=>new URL(path,self.registration.scope).href));
