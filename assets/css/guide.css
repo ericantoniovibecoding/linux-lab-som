@@ -1,9 +1,12 @@
 /* La ventana del simulador y la guía independiente comparten la misma vista. */
 body:has(#guideDialog[open]) { overflow: hidden; }
 #guideDialog {
+  /* Mantener el buscador en su sitio al cambiar el número de resultados. */
+  --guide-top: clamp(3dvh, 50dvh - 300px, 20dvh);
+  margin-block: var(--guide-top) auto;
   width: 846px;
   max-width: calc(100% - 24px);
-  max-height: 94dvh;
+  max-height: calc(97dvh - var(--guide-top));
   padding: 18px;
   overflow: auto;
   overscroll-behavior: contain;
@@ -19,9 +22,9 @@ body:has(#guideDialog[open]) { overflow: hidden; }
   border-bottom: 1px solid var(--rule);
 }
 .guide-heading h2 { margin-right: auto; }
-.guide-heading a { flex: none; }
+.guide-heading :is(a, button), .guide-search button { flex: none; white-space: nowrap; }
 .guide-search { margin-bottom: 14px; }
-.guide-search input { min-width: 0; width: 100%; padding-inline: 9px; }
+.guide-search input { flex: 1; min-width: 0; padding-inline: 9px; }
 .guide-search > :is(input, button) { min-height: max(34px, var(--control)); }
 .guide-body {
   display: grid;
@@ -134,7 +137,7 @@ body:has(#guideDialog[open]) { overflow: hidden; }
   :is(.terminal-fullscreen, .keyboard-open) #quickGuide { font-size: 12px; }
 }
 @media (max-width: 700px), (max-height: 540px) {
-  #guideDialog { padding: 12px; margin-block: 3dvh auto; }
+  #guideDialog { --guide-top: 3dvh; padding: 12px; }
   .guide-search { margin-bottom: 6px; gap: 6px; }
   .guide-heading { padding-bottom: 7px; margin-bottom: 8px; }
   .guide-body { display: block; }

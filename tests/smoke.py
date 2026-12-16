@@ -145,8 +145,11 @@ with sync_playwright() as p:
     assert page.locator('#guideDialog').is_visible()
     assert page.locator('#guideView').inner_text() == 'Nivel 1 · Primer contacto'
     assert page.locator('#guideDialog a').get_attribute('href') == 'guia.html'
+    search_bounds = page.locator('#search').bounding_box()
+    assert page.locator('#clearSearch').bounding_box()['height'] == search_bounds['height']
     page.locator('#search').fill('¿Dónde estoy?')
     assert page.locator('.ref code').first.inner_text() == 'pwd'
+    assert page.locator('#search').bounding_box()['y'] == search_bounds['y']
     page.locator('#closeGuide').click()
     assert page.locator('#cmd').input_value() == 'whoami'
     page.locator('#cmd').fill('')
@@ -314,6 +317,7 @@ with sync_playwright() as p:
     mobile.locator('#touchGuide').click()
     assert mobile.locator('#guideDialog').is_visible()
     assert mobile.locator('#guideDialog').evaluate('el => el.scrollWidth <= el.clientWidth + 1')
+    assert mobile.locator('#clearSearch').bounding_box()['height'] == mobile.locator('#search').bounding_box()['height']
     mobile.locator('#categories summary').click()
     mobile.locator('[data-view="Navegación"]').click()
     mobile.get_by_role('button', name='Insertar pwd', exact=True).click()
