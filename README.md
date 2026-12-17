@@ -92,7 +92,7 @@ La aplicación es estática. Funciona sin servidor de aplicaciones, base de dato
 | Python 3, pip, Playwright y Chromium | Python ofrece un servidor local opcional. pip instala Playwright para ejecutar las [pruebas de navegador](tests/smoke.py) en Chromium. |
 | Git, GitHub y GitHub Pages | Git gestiona las versiones. GitHub aloja el código y publica la raíz de `main` mediante el flujo de Pages de GitHub Actions. El archivo [`.nojekyll`](.nojekyll) permite servir los archivos estáticos directamente. |
 
-La interfaz toma como referencia el diseño clásico de [Colorín](https://github.com/ericantoniovibecoding/Colorin./). Los iconos de tecnologías del README proceden de [Devicon](https://github.com/devicons/devicon/tree/v2.17.0).
+La interfaz combina una estética propia de curso web de principios de los 2000 con paneles azules, controles con relieve y progreso verde. Los iconos de tecnologías del README proceden de [Devicon](https://github.com/devicons/devicon/tree/v2.17.0).
 
 ## Uso en local
 

@@ -64,8 +64,8 @@ with sync_playwright() as p:
     assert page.locator('dialog[open]').count() == 0
     assert page.locator('#homeTitle').inner_text() == 'Elige tu nivel'
     assert page.locator('#continueBtn').inner_text().startswith('Empezar nivel 1')
-    assert page.locator('#guideBtn').evaluate('el => getComputedStyle(el).color') == 'rgb(0, 0, 204)'
-    assert page.locator('#continueBtn').evaluate('el => getComputedStyle(el).borderRadius') == '0px'
+    assert page.locator('#guideBtn').evaluate('el => getComputedStyle(el).color') == 'rgb(255, 255, 255)'
+    assert page.locator('#continueBtn').evaluate('el => getComputedStyle(el).borderRadius') == '4px'
     # Credits are accessible on demand, without altering saved progress.
     assert not page.locator('#aboutDialog').is_visible()
     page.locator('#aboutBtn').click()
@@ -92,6 +92,7 @@ with sync_playwright() as p:
     assert page.locator('#homeScreen').is_visible()
     page.locator('#continueBtn').click()
     assert page.locator('#practiceScreen').is_visible()
+    assert page.locator('.termcontent').evaluate('el => getComputedStyle(el).backgroundColor') == 'rgb(18, 35, 53)'
     assert not page.locator('#levels').is_visible()
     page.wait_for_selector('.mission')
     # Fullscreen fallback is deterministic in a headless browser.
