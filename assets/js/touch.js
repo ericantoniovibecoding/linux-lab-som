@@ -66,7 +66,7 @@
   get('touchMore').onclick=()=>menu.showModal();
   get('touchMenuClose').onclick=()=>menu.close();
   get('touchFree').onclick=()=>{menu.close();if(!freeMode)get('freeBtn').click();switchPane('terminal')};
-  get('touchAbout').onclick=()=>{menu.close();get('aboutBtn').click()};
+  get('touchAbout').onclick=()=>menu.close();
   get('touchReset').onclick=()=>{menu.close();get('resetAll').click()};
   // Move fixed controls out of the way when the virtual keyboard occupies the viewport.
   if(window.visualViewport){

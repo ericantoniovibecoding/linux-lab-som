@@ -15,19 +15,29 @@ def inline_page(name, scripts):
         html = re.sub(r'<script src="assets/js/'+script+r'\.js(?:\?[^"]*)?"></script>', lambda m: '<script>'+ (ROOT/f'assets/js/{script}.js').read_text(encoding='utf-8')+'</script>', html)
     return html
 
-HTML = inline_page('index.html', ('missions', 'app', 'about', 'touch', 'fullscreen', 'connection'))
-GUIDE = inline_page('guia.html', ('missions', 'guide', 'about', 'connection'))
+HTML = inline_page('index.html', ('missions', 'app', 'touch', 'fullscreen', 'connection'))
+GUIDE = inline_page('guia.html', ('missions', 'guide', 'connection'))
 GUIDE_URL = 'https://linuxlab.test/guia.html'
+ABOUT_URL = 'https://linuxlab.test/acerca.html'
+ABOUT = inline_page('acerca.html', ('connection',))
 HTML = HTML.replace('<head>', '<head><base href="https://linuxlab.test/">', 1)
+GUIDE = GUIDE.replace('<head>', '<head><base href="https://linuxlab.test/">', 1)
+LOCAL_ICONS = {f'https://linuxlab.test/assets/img/devicon/{p.name}': p for p in (ROOT / 'assets/img/devicon').glob('*.svg')}
 
-def load(page, saved=None):
-    # A real target=_blank link opens a local fixture; no external request is made.
+def route_fixtures(page):
+    # All links and local icons resolve without reaching the real site.
     def route_local(route):
-        if route.request.url == GUIDE_URL:
-            route.fulfill(status=200, content_type='text/html; charset=utf-8', body=GUIDE)
+        url = route.request.url
+        if url in (GUIDE_URL, ABOUT_URL):
+            route.fulfill(status=200, content_type='text/html; charset=utf-8', body=GUIDE if url == GUIDE_URL else ABOUT)
+        elif url in LOCAL_ICONS:
+            route.fulfill(status=200, content_type='image/svg+xml', body=LOCAL_ICONS[url].read_text(encoding='utf-8'))
         else:
             route.abort()
     page.context.route('https://linuxlab.test/**', route_local)
+
+def load(page, saved=None):
+    route_fixtures(page)
     storage = '<script>Object.defineProperty(window,"localStorage",{value:(()=>{const data='+json.dumps(saved or {})+';return {getItem:k=>data[k]??null,setItem:(k,v)=>data[k]=String(v),removeItem:k=>delete data[k]}})()});</script>'
     page.set_content(HTML.replace('</head>',storage+'</head>',1))
 
@@ -41,6 +51,21 @@ def open_guide(page, action):
     assert popup.locator('#guideView').inner_text() == 'Índice de comandos'
     assert popup.locator('.ref').count() == 0
     assert popup.locator('[data-view="suggested"], .insert-command').count() == 0
+    return popup
+
+
+def open_about(page, action):
+    with page.context.expect_page() as popup_info:
+        action()
+    popup = popup_info.value
+    popup.wait_for_url(ABOUT_URL)
+    popup.locator('#purposeTitle').wait_for()
+    assert popup.locator('.topbar .brand img').count() == 0
+    assert 'examen de Sistemas Operativos Monopuesto' in popup.locator('.purpose-panel').inner_text()
+    assert 'GitHub Pages' in popup.locator('.purpose-panel').inner_text()
+    assert 'Raúl Ibáñez' in popup.locator('.credits-grid').inner_text()
+    assert popup.locator('.tech-grid img').count() == 9
+    popup.wait_for_function("() => [...document.querySelectorAll('.tech-grid img')].every(i => i.complete && i.naturalWidth > 0)")
     return popup
 
 
@@ -94,17 +119,17 @@ with sync_playwright() as p:
         assert link.get_attribute('href') == 'guia.html'
         assert link.get_attribute('target') == '_blank'
         assert 'noopener' in link.get_attribute('rel')
-    # Credits are accessible on demand, without altering saved progress.
-    assert not page.locator('#aboutDialog').is_visible()
-    page.locator('#aboutBtn').click()
-    assert page.locator('#aboutDialog').is_visible()
-    assert 'Proyecto no oficial de estudio personal.' in page.locator('#aboutDialog').inner_text()
-    assert page.locator('#aboutDialog a').count() == 4
-    page.keyboard.press('Escape')
-    assert not page.locator('#aboutDialog').is_visible()
-    page.locator('#aboutBtn').click()
-    page.locator('#aboutAccept').click()
-    assert not page.locator('#aboutDialog').is_visible()
+    # Project information is a separate HTML page, with credits and offline icons.
+    assert page.locator('#aboutDialog').count() == 0
+    assert page.locator('#aboutBtn').get_attribute('href') == 'acerca.html'
+    assert page.locator('#aboutBtn').get_attribute('target') == '_blank'
+    about = open_about(page, lambda: page.locator('#aboutBtn').click())
+    for width in (320,390,768,1440):
+        about.set_viewport_size({'width':width,'height':1000})
+        assert about.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+    about.close()
+    page.bring_to_front()
+    assert page.locator('#statDone').inner_text() == '0 / 156'
     assert page.locator('#homeScreen').is_visible()
     assert not page.locator('#practiceScreen').is_visible()
     assert page.locator('.level-card:disabled').count() == 23
@@ -200,6 +225,7 @@ with sync_playwright() as p:
     guide = browser.new_page(viewport={'width': 1440, 'height': 1000},reduced_motion='reduce')
     guide.on('pageerror', lambda error: errors.append(str(error)))
     clipboard = '<script>Object.defineProperty(navigator,"clipboard",{value:{writeText:async text=>{window.copiedCommand=text}}});</script>'
+    route_fixtures(guide)
     guide.set_content(GUIDE.replace('</head>',clipboard+'</head>',1))
     guide.wait_for_selector('#guideView')
     assert guide.locator('#guideView').inner_text() == 'Índice de comandos'
@@ -221,10 +247,10 @@ with sync_playwright() as p:
     for width in (320, 390, 768, 1440):
         guide.set_viewport_size({'width':width,'height':1000})
         assert guide.locator('#commandGuide').evaluate('el => el.scrollWidth <= el.clientWidth + 1')
-    guide.locator('#aboutBtn').click()
-    assert guide.locator('#aboutDialog').is_visible()
-    guide.locator('#aboutClose').click()
-    assert not guide.locator('#aboutDialog').is_visible()
+    guide_about = open_about(guide, lambda: guide.locator('#aboutBtn').click())
+    guide_about.close()
+    guide.bring_to_front()
+    assert guide.locator('#aboutDialog').count() == 0
     guide.locator('#search').fill('nucleo')
     assert guide.locator('.ref').count()>0
     guide.locator('#search').fill('zzyyxx')
@@ -391,6 +417,12 @@ with sync_playwright() as p:
     free_guide.locator('#search').fill('whoami')
     free_guide.close()
     free.bring_to_front()
+    assert free.locator('#homeScreen').is_visible()
+    free.locator('#touchMore').click()
+    mobile_about = open_about(free, lambda: free.locator('#touchAbout').click())
+    mobile_about.close()
+    free.bring_to_front()
+    assert not free.locator('#touchMenu').is_visible()
     assert free.locator('#homeScreen').is_visible()
     free.locator('#touchMore').click()
     free.locator('#touchFree').click()

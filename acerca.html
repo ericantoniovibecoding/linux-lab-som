@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acerca del proyecto · Linux Lab SOM</title>
+  <meta name="description" content="Por qué existe Linux Lab SOM, sus tecnologías, créditos y licencias.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#2867a9">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg?v=7">
+  <link rel="stylesheet" href="assets/css/styles.css?v=7.1">
+  <link rel="stylesheet" href="assets/css/retro-course.css?v=1">
+  <link rel="stylesheet" href="assets/css/about.css?v=1">
+</head>
+<body>
+  <main class="shell about-page">
+    <header class="topbar">
+      <h1 class="brand">Acerca del proyecto <small>Linux Lab · SOM</small></h1>
+      <nav class="links" aria-label="Navegación">
+        <a class="link" href="index.html">Abrir Linux Lab</a>
+        <a class="link" href="guia.html">Guía de comandos</a>
+      </nav>
+    </header>
+    <p id="connectionNotice" class="notice" role="status" hidden>
+      <strong>Modo sin conexión.</strong> Esta información también está disponible en la copia guardada.
+    </p>
+
+    <section class="about-panel purpose-panel" aria-labelledby="purposeTitle">
+      <div class="purpose-grid">
+        <div>
+          <h2 id="purposeTitle">¿Por qué existe Linux Lab?</h2>
+          <p>Creé este proyecto porque necesito practicar para el examen de <strong>Sistemas Operativos Monopuesto (SOM)</strong>, especialmente los contenidos de Linux de la UT4. Quería un lugar donde repetir ejercicios, consultar los comandos y comprobar mi progreso sin tener que instalar una máquina virtual.</p>
+          <p>Lo comparto en <strong>GitHub Pages</strong> para que se pueda usar gratis desde el navegador, desde un ordenador, una tableta o un móvil, y para que otras personas que estudien el mismo módulo puedan aprovecharlo.</p>
+          <p class="about-disclaimer">Es una herramienta no oficial de estudio personal. La terminal es una simulación: no ejecuta órdenes reales ni solicita contraseñas. Tu progreso se guarda en tu navegador.</p>
+          <div class="about-links">
+            <a class="about-primary" href="index.html">Empezar a practicar</a>
+            <a class="new-tab" href="https://github.com/ericantoniovibecoding/linux-lab-som" target="_blank" rel="noopener noreferrer">Ver repositorio</a>
+          </div>
+        </div>
+        <aside class="about-summary" aria-labelledby="includesTitle">
+          <h3 id="includesTitle">Qué incluye el curso</h3>
+          <dl>
+            <div><dt>Niveles</dt><dd>24</dd></div>
+            <div><dt>Misiones</dt><dd>156</dd></div>
+            <div><dt>Simulacros de examen</dt><dd>2</dd></div>
+            <div><dt>Referencias de comandos</dt><dd>128</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="about-panel" aria-labelledby="techTitle">
+      <h2 id="techTitle" class="about-heading">Tecnologías utilizadas</h2>
+      <p class="about-lead">Una aplicación web estática que funciona directamente en el navegador, sin un servidor de aplicaciones ni una base de datos externa.</p>
+      <ul class="tech-grid">
+        <li><img src="assets/img/devicon/html5.svg" width="36" height="36" alt=""><div><h3>HTML5</h3><p>Estructura de las páginas, formularios y accesibilidad.</p></div></li>
+        <li><img src="assets/img/devicon/css3.svg" width="36" height="36" alt=""><div><h3>CSS3</h3><p>Diseño retro del curso y adaptación a pantallas pequeñas.</p></div></li>
+        <li><img src="assets/img/devicon/javascript.svg" width="36" height="36" alt=""><div><h3>JavaScript</h3><p>Terminal simulada, validación de misiones y guía interactiva.</p></div></li>
+        <li><img src="assets/img/devicon/json.svg" width="36" height="36" alt=""><div><h3>JSON y localStorage</h3><p>Guardado local del progreso, favoritos y referencias recientes.</p></div></li>
+        <li><img src="assets/img/devicon/python.svg" width="36" height="36" alt=""><div><h3>Python</h3><p>Servidor local opcional y ejecución de las pruebas.</p></div></li>
+        <li><img src="assets/img/devicon/playwright.svg" width="36" height="36" alt=""><div><h3>Playwright</h3><p>Pruebas automatizadas de las 156 misiones en Chromium.</p></div></li>
+        <li><img src="assets/img/devicon/git.svg" width="36" height="36" alt=""><div><h3>Git</h3><p>Control de versiones del código y la documentación.</p></div></li>
+        <li><img src="assets/img/devicon/github.svg" width="36" height="36" alt=""><div><h3>GitHub Pages</h3><p>Alojamiento público de la web estática del curso.</p></div></li>
+        <li><img src="assets/img/devicon/githubactions.svg" width="36" height="36" alt=""><div><h3>GitHub Actions</h3><p>Comprobaciones automáticas y publicación de los cambios.</p></div></li>
+      </ul>
+      <p class="about-note">También se utilizan las API del navegador: Service Worker, Cache Storage y Web App Manifest para el uso sin conexión, Clipboard API para copiar referencias y Fullscreen API para ampliar la terminal.</p>
+    </section>
+
+    <section class="about-panel" aria-labelledby="creditsTitle">
+      <h2 id="creditsTitle" class="about-heading">Créditos y licencias</h2>
+      <div class="credits-grid">
+        <section>
+          <h3>Desarrollo de Linux Lab</h3>
+          <p><a href="https://github.com/ericantoniovibecoding" target="_blank" rel="noopener noreferrer">ericantoniovibecoding</a> · Proyecto personal de práctica. Incluye la reorganización de las misiones, el simulador, la validación y la interfaz propios.</p>
+          <p>El código propio se distribuye bajo la licencia <strong>MIT</strong>. Iconos de tecnologías de <a href="https://github.com/devicons/devicon/tree/v2.17.0" target="_blank" rel="noopener noreferrer">Devicon v2.17.0</a> (<a href="assets/img/devicon/LICENSE">licencia</a>).</p>
+        </section>
+        <section>
+          <h3>Material docente original</h3>
+          <p><strong>Raúl Ibáñez</strong> · Material de Sistemas Operativos Monopuesto (0222), en el que se han inspirado y adaptado los ejercicios.</p>
+          <ul class="credit-links">
+            <li><a href="https://github.com/raulibanez" target="_blank" rel="noopener noreferrer">Perfil de Raúl Ibáñez</a></li>
+            <li><a href="https://github.com/raulibanez/sistemas-operativos-monopuesto" target="_blank" rel="noopener noreferrer">Repositorio original</a> · <a href="https://raulibanez.github.io/sistemas-operativos-monopuesto/" target="_blank" rel="noopener noreferrer">Material docente</a></li>
+            <li><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> — material educativo adaptado.</li>
+          </ul>
+        </section>
+      </div>
+      <p class="about-note">Linux Lab complementa el material de clase; no tiene afiliación oficial con su autor, Ubuntu ni Canonical.</p>
+      <nav class="about-links" aria-label="Documentación y licencias">
+        <a class="new-tab" href="https://github.com/ericantoniovibecoding/linux-lab-som#readme" target="_blank" rel="noopener noreferrer">Documentación del proyecto</a>
+        <a class="new-tab" href="https://github.com/ericantoniovibecoding/linux-lab-som/blob/main/LICENSE.md" target="_blank" rel="noopener noreferrer">Licencias completas</a>
+      </nav>
+    </section>
+  </main>
+  <script src="assets/js/install.js?v=7"></script>
+  <script src="assets/js/connection.js?v=7"></script>
+</body>
+</html>

@@ -10,6 +10,10 @@ Los contenidos didácticos adaptados y las misiones inspiradas en la UT4 se dist
 
 Los recursos externos mantienen sus respectivas licencias. No se ha incorporado el motor original del profesor; su software cuenta con su propia licencia MIT.
 
+## Iconos de tecnologías
+
+Los iconos de la documentación y de la página Acerca del proyecto proceden de [Devicon v2.17.0](https://github.com/devicons/devicon/tree/v2.17.0), bajo licencia MIT. Los archivos se conservan en [assets/img/devicon](assets/img/devicon), junto con su [licencia original](assets/img/devicon/LICENSE). Las marcas corresponden a sus respectivos titulares.
+
 ## Código de Linux Lab – SOM
 
 El código propio de esta aplicación (HTML, CSS, JavaScript y pruebas), excluido el contenido didáctico adaptado indicado arriba, se ofrece bajo la licencia MIT.

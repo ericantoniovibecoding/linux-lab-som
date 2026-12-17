@@ -1,6 +1,8 @@
 /* Teclado auxiliar, pestañas de práctica y navegación móvil. */
 .touch-nav, .touch-practice, .touch-keys { display: none; }
 #touchMenu[open] { display: grid; gap: 10px; }
+#touchMenu .menu-link { display:flex; align-items:center; justify-content:center; min-height:var(--control); padding:2px 10px; border:1px solid #8797a8; border-radius:4px; color:#263d52; background:var(--course-button); text-decoration:none; }
+#touchMenu .menu-link:hover { border-color:#4278b0; background:var(--course-light); }
 @media (max-width: 1180px), (pointer: coarse) {
   .touch-keys {
     display: flex;

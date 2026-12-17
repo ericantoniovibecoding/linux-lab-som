@@ -18,34 +18,21 @@
   <main class="shell guide-page">
     <header class="topbar">
       <h1 class="brand">Guía de comandos</h1>
-      <a href="index.html">Abrir Linux Lab</a>
+      <nav class="links" aria-label="Navegación">
+        <a class="link" href="index.html">Abrir Linux Lab</a>
+        <a class="link" id="aboutBtn" href="acerca.html" target="_blank" rel="noopener">Acerca del proyecto</a>
+      </nav>
     </header>
     <p id="connectionNotice" class="notice" role="status" hidden>
       <strong>Modo sin conexión.</strong> Puedes seguir practicando con el contenido guardado.
     </p>
     <section id="commandGuide" aria-label="Buscador de comandos"></section>
     <footer class="project-footer">
-      <button type="button" class="link" id="aboutBtn" aria-haspopup="dialog" aria-controls="aboutDialog">Acerca del proyecto</button>
+      <a class="link" href="acerca.html" target="_blank" rel="noopener">Acerca del proyecto</a>
     </footer>
-    <dialog id="aboutDialog" aria-labelledby="aboutTitle">
-      <div class="section-heading">
-        <h2 id="aboutTitle">Acerca de Linux Lab</h2>
-        <button type="button" id="aboutClose" aria-label="Cerrar información" autofocus>×</button>
-      </div>
-      <p><strong>Proyecto no oficial de estudio personal.</strong></p>
-      <p>Inspirado en el material de <a href="https://github.com/raulibanez" target="_blank" rel="noopener noreferrer">Raúl Ibáñez</a>
-        · <a href="https://github.com/raulibanez/sistemas-operativos-monopuesto" target="_blank" rel="noopener noreferrer">Repositorio original</a>
-        · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0 (material educativo)</a>.</p>
-      <p>La terminal es una simulación. No ejecuta órdenes reales ni solicita contraseñas.</p>
-      <div class="about-actions">
-        <a class="new-tab" aria-label="Documentación (nueva pestaña)" href="https://github.com/ericantoniovibecoding/linux-lab-som#readme" target="_blank" rel="noopener noreferrer">Documentación</a>
-        <button type="button" id="aboutAccept">Cerrar</button>
-      </div>
-    </dialog>
   </main>
   <script src="assets/js/missions.js?v=7"></script>
   <script src="assets/js/guide.js?v=9"></script>
-  <script src="assets/js/about.js?v=7"></script>
   <script src="assets/js/install.js?v=7"></script>
   <script src="assets/js/connection.js?v=7"></script>
 </body>

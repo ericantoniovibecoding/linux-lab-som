@@ -1,0 +1,129 @@
+/* Página independiente del proyecto: comparte la estética retro del curso. */
+.about-page { padding-bottom: 36px; }
+.about-page .topbar h1 { flex-wrap: wrap; }
+.about-panel {
+  background: var(--course-panel, #f9fbfd);
+  border: 1px solid #8eafd0;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px #254a7420;
+  margin-bottom: 16px;
+  padding: 18px;
+}
+.purpose-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+.purpose-panel { border-top: 4px solid #4d87bc; }
+.purpose-panel h2 { font-size: 24px; line-height: 1.25; margin-bottom: 12px; }
+.purpose-panel p { font-size: 14px; line-height: 1.65; }
+.about-disclaimer {
+  color: #405d76;
+  background: #eaf3fc;
+  border-left: 3px solid #6894bd;
+  padding: 8px 11px;
+  border-radius: 3px;
+  font-size: 13px !important;
+}
+.about-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px 18px;
+  margin-top: 14px;
+}
+.about-primary {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  padding: 5px 14px;
+  border: 1px solid #6c9852;
+  border-radius: 4px;
+  background: var(--course-green);
+  box-shadow: inset 0 1px #fff, 0 1px 1px #23476a19;
+  font-weight: bold;
+  color: #234d22;
+  text-decoration: none;
+}
+.about-primary:hover { background: #e6f4ce; color: #234d22; }
+.about-summary {
+  border: 1px solid #a1b6ca;
+  border-radius: 5px;
+  background: white;
+  min-width: 0;
+  overflow: hidden;
+}
+.about-summary h3 {
+  background: var(--course-light);
+  color: #335a83;
+  border-bottom: 1px solid #afc5da;
+  font-size: 15px;
+  margin: 0;
+  padding: 9px 12px;
+}
+.about-summary dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 1px;
+  background: #c7d7e5;
+}
+.about-summary dl div {
+  padding: 14px 12px;
+  background: white;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 3px;
+}
+.about-summary dt { color: #52657a; font-size: 12px; }
+.about-summary dd { color: #25578e; font-weight: bold; font-size: 27px; margin: 0; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.about-heading { font-size: 19px; border-bottom: 1px solid #b8cce0; padding-bottom: 9px; }
+.about-lead { color: #405d76; margin: 10px 0 15px; }
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.tech-grid li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #b6cadd;
+  background: #fff;
+  border-radius: 5px;
+}
+.tech-grid img { display: block; flex: 0 0 36px; object-fit: contain; margin-top: 2px; }
+.tech-grid li div { min-width: 0; overflow-wrap: anywhere; }
+.tech-grid h3 { font-size: 14px; color: #234f80; margin: 0 0 4px; line-height: 1.3; }
+.tech-grid p { margin: 0; font-size: 12px; line-height: 1.45; color: #405d76; }
+.about-note { color: #52657a; font-size: 12px; line-height: 1.55; margin: 13px 0 0; }
+.credits-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; margin: 13px 0 0; }
+.credits-grid section { min-width:0; border-left: 3px solid #b7cde2; padding-left: 12px; }
+.credits-grid h3 { margin: 0 0 7px; color: #244e80; font-size: 15px; }
+.credits-grid p { margin: 0 0 9px; }
+.credit-links { padding-left: 18px; margin: 8px 0 0; }
+.credit-links li + li { margin-top: 4px; }
+@media (max-width: 850px) {
+  .about-page .topbar .links { display: flex; justify-content: center; }
+  .purpose-grid { gap: 15px; }
+  .tech-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .about-panel { padding: 13px; }
+}
+@media (max-width: 680px) {
+  .purpose-grid, .credits-grid { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .purpose-panel h2 { font-size: 21px; }
+  .about-page .topbar h1 { justify-content: center; text-align:center; }
+}
+@media (max-width: 480px) {
+  .tech-grid { grid-template-columns: minmax(0,1fr); }
+  .about-panel { padding: 11px; }
+  .purpose-panel p { font-size: 13px; }
+  .about-summary dd { font-size: 23px; }
+}

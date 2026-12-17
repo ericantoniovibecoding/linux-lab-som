@@ -12,7 +12,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg?v=7">
   <link rel="stylesheet" href="assets/css/styles.css?v=7.1">
   <link rel="stylesheet" href="assets/css/level-cards.css?v=7">
-  <link rel="stylesheet" href="assets/css/touch.css?v=7">
+  <link rel="stylesheet" href="assets/css/touch.css?v=7.1">
   <link rel="stylesheet" href="assets/css/fullscreen.css?v=7">
   <link rel="stylesheet" href="assets/css/guide.css?v=9">
   <link rel="stylesheet" href="assets/css/retro-course.css?v=1">
@@ -26,6 +26,7 @@
         <button class="link" id="freeBtn" aria-pressed="false">Práctica libre</button>
         <a class="link" id="guideBtn" href="guia.html" target="_blank" rel="noopener" title="Guía en otra pestaña (F2)">Consultar comandos</a>
         <button class="link" id="resetAll">Reiniciar progreso</button>
+        <a class="link" id="aboutBtn" href="acerca.html" target="_blank" rel="noopener">Acerca del proyecto</a>
       </nav>
     </header>
     <p id="connectionNotice" class="notice" role="status" hidden>
@@ -126,23 +127,8 @@
       </div>
     </section>
     <footer class="project-footer">
-      <button type="button" class="link" id="aboutBtn" aria-haspopup="dialog" aria-controls="aboutDialog">Acerca del proyecto</button>
+      <a class="link" href="acerca.html" target="_blank" rel="noopener">Acerca del proyecto</a>
     </footer>
-    <dialog id="aboutDialog" aria-labelledby="aboutTitle">
-      <div class="section-heading">
-        <h2 id="aboutTitle">Acerca de Linux Lab</h2>
-        <button type="button" id="aboutClose" aria-label="Cerrar información" autofocus>×</button>
-      </div>
-      <p><strong>Proyecto no oficial de estudio personal.</strong></p>
-      <p>Inspirado en el material de <a href="https://github.com/raulibanez" target="_blank" rel="noopener noreferrer">Raúl Ibáñez</a>
-        · <a href="https://github.com/raulibanez/sistemas-operativos-monopuesto" target="_blank" rel="noopener noreferrer">Repositorio original</a>
-        · <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0 (material educativo)</a>.</p>
-      <p>La terminal es una simulación. No ejecuta órdenes reales ni solicita contraseñas.</p>
-      <div class="about-actions">
-        <a class="new-tab" aria-label="Documentación (nueva pestaña)" href="https://github.com/ericantoniovibecoding/linux-lab-som#readme" target="_blank" rel="noopener noreferrer">Documentación</a>
-        <button type="button" id="aboutAccept">Cerrar</button>
-      </div>
-    </dialog>
     <div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
 
     <nav class="touch-nav" id="touchNav" aria-label="Navegación móvil">
@@ -155,15 +141,14 @@
     <dialog id="touchMenu" aria-labelledby="touchMenuTitle">
       <h2 id="touchMenuTitle">Herramientas</h2>
       <button type="button" id="touchFree">Práctica libre</button>
-      <button type="button" id="touchAbout">Acerca del proyecto</button>
+      <a class="menu-link" id="touchAbout" href="acerca.html" target="_blank" rel="noopener">Acerca del proyecto</a>
       <button type="button" id="touchReset">Reiniciar progreso</button>
       <button type="button" id="touchMenuClose">Cerrar</button>
     </dialog>
   </main>
   <script src="assets/js/missions.js?v=7"></script>
   <script src="assets/js/app.js?v=8"></script>
-  <script src="assets/js/about.js?v=7"></script>
-  <script src="assets/js/touch.js?v=7.3"></script>
+  <script src="assets/js/touch.js?v=7.4"></script>
   <script src="assets/js/fullscreen.js?v=8"></script>
   <script src="assets/js/install.js?v=7"></script>
   <script src="assets/js/connection.js?v=7"></script>
