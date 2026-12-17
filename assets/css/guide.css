@@ -88,7 +88,7 @@ body:has(#guideDialog[open]) { overflow: hidden; }
 .ref, .guide-empty { border-top: 1px solid var(--rule); }
 .ref {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 4px 12px;
   padding: 7px 10px 7px 6px;
@@ -171,9 +171,6 @@ body:has(#guideDialog[open]) { overflow: hidden; }
     gap: 0 5px;
   }
   .guide-star { width: 33px; }
-  .guide-description { grid-column: 2 / -1; }
-  .copy-command { grid-column: 2; justify-self: start; }
-  .insert-command { min-height: 36px; }
   .guide-shortcuts { gap: 0 3px; }
   .guide-note { font-size: 12px; }
 }

@@ -142,14 +142,6 @@ function renderTasks() {
         hintShown=!hintShown;
         renderTasks();
         root.querySelector('.missionbody button').focus({preventScroll:true});
-      },'link'),btn('Ver orden',()=>{
-        hintShown=true;
-        const extra=(t[4]||'').startsWith('grub')?' · edita los valores y guarda.':
-          t[4]==='ping'?' · después Ctrl+C.':t[4]==='pager'?' · después pulsa q.':'';
-        feedback='Orden de referencia: '+t[2]+extra;
-        $('cmd').value=t[2];
-        renderTasks();
-        $('cmd').focus();
       },'link'));
       if(done)body.append(btn('Repetir',()=>{
         delete completed[key()];
@@ -193,3 +185,9 @@ $('homeBtn').onclick=showHome;
 $('freeBtn').onclick=()=>{if(freeMode){showHome();return}homeMode=false;freeMode=true;feedback='';hintShown=false;resetMachine();render();focusEntry()};
 
 resetMachine();render();
+// Abrir la referencia general en otra pestaña, sin enviar la misión ni el borrador.
+document.addEventListener('keydown', event => {
+  if (event.key !== 'F2' || event.repeat || document.querySelector('dialog[open], #nanoOverlay')) return;
+  event.preventDefault();
+  $('guideBtn').click();
+});

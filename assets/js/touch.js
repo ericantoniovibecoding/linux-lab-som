@@ -42,7 +42,7 @@
     if(!compact.matches)return;
     const target=event.target.closest('.missiontitle,button');
     if(!target)return;
-    if(target.classList.contains('missiontitle') || target.textContent==='Ver orden')switchPane('terminal');
+    if(target.classList.contains('missiontitle'))switchPane('terminal');
   });
   new MutationObserver(refreshTouch).observe(get('tasks'),{childList:true});
   refreshTouch();

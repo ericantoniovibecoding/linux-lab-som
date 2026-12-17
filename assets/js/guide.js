@@ -2,19 +2,18 @@
 (() => {
   const get = id => document.getElementById(id);
   const guide = get('commandGuide');
-  const dialog = get('guideDialog');
   const compact = matchMedia('(max-width: 700px), (max-height: 540px)');
   const pageSize = 6;
   guide.innerHTML = `
     <div class="guide-search" role="search">
-      <label for="search" class="sr-only">Buscar un comando o una tarea en toda la guía</label>
-      <input type="search" id="search" placeholder="Busca en toda la guía, p. ej., archivos ocultos" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <label for="search" class="sr-only">Buscar por comando o concepto</label>
+      <input type="search" id="search" placeholder="Buscar comandos o conceptos" autocomplete="off" autocapitalize="off" spellcheck="false">
       <button type="button" id="clearSearch">Limpiar</button>
     </div>
     <div class="guide-body">
       <nav class="guide-index" aria-label="Explorar comandos">
         <div class="guide-shortcuts">
-          <button class="link" data-view="suggested">Sugerencias</button>
+          <button class="link" data-view="index">Índice</button>
           <button class="link" data-view="favorites">Favoritos <span id="favoriteCount"></span></button>
           <button class="link" data-view="recent">Recientes</button>
         </div>
@@ -36,7 +35,7 @@
       </div>
     </div>
     <div class="guide-note">
-      <span class="small" id="insertHelp"></span>
+      <span class="small">Consulta la referencia y escribe la orden en tu terminal.</span>
       <span role="status" id="copyStatus"></span>
     </div>
   `;
@@ -44,9 +43,7 @@
   const list = get('refs');
   const status = get('copyStatus');
   const categories = get('categories');
-  const inPractice = () => dialog && !get('practiceScreen').hidden;
-  const currentLevel = () => inPractice() && !freeMode ? level + 1 : 0;
-  let view = 'suggested', page = 0, statusTimer;
+  let view = 'index', page = 0, statusTimer;
 
   // Todos los términos se comparan localmente con el catálogo de la guía.
   const normalize = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
@@ -144,27 +141,6 @@
     return [...unique.values()];
   }
 
-  // Los temas son fijos por nivel. Nunca se consulta la solución de la misión.
-  const basics = ['pwd', 'ls', 'cd ..', 'cat', 'whoami', 'clear'];
-  const topics = [
-    [[1], [...basics, 'echo $SHELL', 'cat /etc/hostname']],
-    [[2,11], ['man orden', 'orden --help', 'help orden', 'info orden', 'type', 'which ls', 'whereis ls', 'man -k']],
-    [[3,12], ['pwd', 'cd', 'cd ..', 'cd /', 'cd ~', 'cd -', 'cd .', 'ls']],
-    [[4,14], ['ls', 'cat', 'cp', 'touch notas.txt', 'more /etc/services', 'ls -l', 'ls -la']],
-    [[5], ['whoami', 'who', 'id', 'date', 'cal', 'w']],
-    [[6,18], ['uname', 'lsblk', 'ip a', 'lsmod', 'top', 'ping', 'cat /proc/version']],
-    [[7,19], ['apt', 'sudo', 'sudo apt update', 'sudo apt upgrade', 'sudo apt install paquete', 'sudo apt remove paquete']],
-    [[8,20], ['nano', 'cat /etc/default/grub', 'update-grub', 'echo $XDG_SESSION_TYPE', 'systemctl status', 'sudo nano /etc/default/grub']],
-    [[9,22], ['echo', 'env', 'alias', 'history', 'echo $HOME', 'echo $PATH', 'echo $PWD', 'PS1="> "']],
-    [[10], ['uname', 'pwd', 'which ls', 'top', 'cat', 'cd ~']],
-    [[13], ['ls', 'ls -a', 'ls -l', 'ls -r', 'ls -t', 'ls --help', 'ls -ltr']],
-    [[15], ['whoami', 'id', 'who', 'w', 'echo $USER', 'passwd']],
-    [[16], ['date', 'cal', 'date --help', 'cal -3', 'cal -y', 'date +%B']],
-    [[17], ['uname', 'uname -a', 'uname -r', 'uname -m', 'uname -s', 'uname -o', 'uname -v', 'uname -n']],
-    [[21], ['systemctl status', 'echo $XDG_CURRENT_DESKTOP', 'echo $XDG_SESSION_TYPE', 'sudo', 'sudo apt install paquete', 'sudo reboot']],
-    [[23,24], ['man orden', 'orden --help', 'pwd', 'ls', 'history', 'grep palabra']]
-  ];
-
   function make(tag, className, value) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -241,7 +217,7 @@
       return;
     }
     remember(command);
-    if (view === 'recent' && !search.value.trim() && (!dialog || dialog.open)) {
+    if (view === 'recent' && !search.value.trim()) {
       page = 0;
       render();
       list.querySelector('.copy-command').focus({preventScroll: true});
@@ -249,23 +225,6 @@
     notify('Copiado: ' + command);
   }
 
-  function insert(command) {
-    const input = get('cmd');
-    if (inPractice()) {
-      if (mode === 'pager' || ping) {
-        notify(mode === 'pager' ? 'Sal del visor con q antes de insertar.' : 'Detén ping con Ctrl+C antes de insertar.');
-        return;
-      }
-      if (input.value.trim() && input.value !== command &&
-          !confirm('¿Sustituir el texto de la terminal por «' + command + '»?')) return;
-    }
-    if (dialog.open) dialog.close();
-    if (!inPractice()) get('freeBtn').click();
-    get('terminalTab').click();
-    input.value = command;
-    input.focus();
-    remember(command);
-  }
   function rowFor({command, meaning}) {
     const row = make('li', 'ref');
     const star = button('', 'guide-star');
@@ -276,15 +235,7 @@
     label.append(make('code', '', command), make('small', '', meaning));
     const copy = button('Copiar ' + command, 'link copy-command', 'Copiar');
     copy.addEventListener('click', () => copyCommand(command, copy));
-    const add = button('Insertar ' + command, 'insert-command', 'Insertar');
-    add.addEventListener('click', () => {
-      if (dialog) insert(command);
-      else {
-        remember(command);
-        location.assign('index.html#practica=' + encodeURIComponent(command));
-      }
-    });
-    row.append(star, label, copy, add);
+    row.append(star, label, copy);
     return row;
   }
 
@@ -292,12 +243,9 @@
     const query = search.value.trim();
     if (query) return ['Resultados', resultsFor(query), 'No se encontraron comandos. Prueba otra palabra o categoría.'];
     if (view === 'favorites') return ['Favoritos', favorites.map(cmd => byCommand.get(cmd)), 'Pulsa la estrella junto a un comando para guardarlo aquí.'];
-    if (view === 'recent') return ['Recientes', recent.map(cmd => byCommand.get(cmd)), 'Aquí aparecerán los últimos comandos que copies o insertes.'];
-    if (view !== 'suggested') return [view, entries.filter(entry => entry.category === view)];
-    const number = currentLevel();
-    const title = number ? 'Nivel ' + number + ' · ' + levels[number - 1].title : 'Para empezar';
-    const group = topics.find(([numbers]) => numbers.includes(number));
-    return [title, (group ? group[1] : basics).map(cmd => byCommand.get(cmd)).filter(Boolean)];
+    if (view === 'recent') return ['Recientes', recent.map(cmd => byCommand.get(cmd)), 'Aquí aparecerán los últimos comandos que copies.'];
+    if (view === 'index') return ['Índice de comandos', [], 'Elige una categoría o busca un comando por nombre o función.'];
+    return [view, entries.filter(entry => entry.category === view)];
   }
   function render() {
     const [title, items, empty] = selection();
@@ -313,12 +261,9 @@
     get('guidePrev').disabled = page === 0;
     get('guideNext').disabled = start + batch.length >= items.length;
     get('guidePrev').hidden = get('guideNext').hidden = items.length <= pageSize;
-    get('resultCount').textContent = items.length > pageSize
+    get('resultCount').textContent = active === 'index' ? '' : items.length > pageSize
       ? (start + 1) + '–' + (start + batch.length) + ' de ' + items.length
       : items.length + (items.length === 1 ? ' comando' : ' comandos');
-    get('insertHelp').textContent = inPractice()
-      ? 'Insertar deja la orden en la terminal. Pulsa Intro para ejecutarla.'
-      : 'Insertar abre la práctica libre con la orden preparada, sin ejecutarla.';
     status.textContent = '';
     list.replaceChildren(...batch.map(rowFor));
     if (!items.length) list.append(make('li', 'guide-empty', empty));
@@ -346,7 +291,7 @@
   }
   get('guidePrev').onclick = () => { page--; render(); };
   get('guideNext').onclick = () => { page++; render(); };
-  get('clearSearch').onclick = () => { choose('suggested'); search.focus(); };
+  get('clearSearch').onclick = () => { choose('index'); search.focus(); };
   search.addEventListener('input', () => {
     page = 0;
     if (compact.matches) categories.open = false;
@@ -354,7 +299,7 @@
   });
   guide.addEventListener('keydown', event => {
     if (event.isComposing || !['ArrowDown','ArrowUp'].includes(event.key)) return;
-    const buttons = [...list.querySelectorAll('.insert-command')];
+    const buttons = [...list.querySelectorAll('.copy-command')];
     const index = buttons.indexOf(event.target);
     if (index === -1 && event.target !== search) return;
     event.preventDefault();
@@ -365,41 +310,8 @@
     if (event.key !== null && !Object.values(keys).includes(event.key)) return;
     favorites = read('favorites');
     recent = read('recent').slice(0, 12);
-    if (!dialog || dialog.open) render();
+    render();
   });
 
-  if (!dialog) {
-    render();
-    return;
-  }
-  function openGuide() {
-    if (document.querySelector('dialog[open], #nanoOverlay')) return;
-    choose('suggested');
-    dialog.showModal();
-    if (!matchMedia('(pointer: coarse)').matches) search.focus();
-  }
-  for (const trigger of document.querySelectorAll('[aria-controls="guideDialog"]')) {
-    trigger.addEventListener('click', openGuide);
-  }
-  get('closeGuide').onclick = () => dialog.close();
-  document.addEventListener('keydown', event => {
-    if (event.key === 'F2' && !event.repeat) {
-      event.preventDefault();
-      openGuide();
-    }
-    if (event.key === 'Escape' && dialog.open) {
-      event.preventDefault();
-      dialog.close();
-    }
-  });
-  // Un enlace desde guia.html solo puede preparar una orden del catálogo.
-  const fragment = location.hash || '';
-  if (fragment.startsWith('#practica=')) {
-    const entry = entries.find(item => '#practica=' + encodeURIComponent(item.command) === fragment);
-    if (entry) {
-      try { window.history.replaceState(null, '', location.pathname + location.search); }
-      catch { /* Algunos navegadores limitan replaceState en archivos locales. */ }
-      insert(entry.command);
-    }
-  }
+  render();
 })();

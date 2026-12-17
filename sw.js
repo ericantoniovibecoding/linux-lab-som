@@ -1,13 +1,13 @@
 'use strict';
-const CACHE='linux-lab-retro-course-v9';
+const CACHE='linux-lab-retro-course-v10';
 const ASSETS=[
   './', './index.html', './guia.html', './404.html', './offline.html',
   './manifest.webmanifest', './assets/img/logo.svg?v=7',
-  './assets/css/styles.css?v=7.1', './assets/css/level-cards.css?v=7', './assets/css/guide.css?v=8.1',
+  './assets/css/styles.css?v=7.1', './assets/css/level-cards.css?v=7', './assets/css/guide.css?v=9',
   './assets/css/retro-course.css?v=1', './assets/css/touch.css?v=7', './assets/css/fullscreen.css?v=7',
-  './assets/js/missions.js?v=7', './assets/js/app.js?v=7',
-  './assets/js/guide.js?v=8', './assets/js/about.js?v=7',
-  './assets/js/touch.js?v=7.2', './assets/js/fullscreen.js?v=8',
+  './assets/js/missions.js?v=7', './assets/js/app.js?v=8',
+  './assets/js/guide.js?v=9', './assets/js/about.js?v=7',
+  './assets/js/touch.js?v=7.3', './assets/js/fullscreen.js?v=8',
   './assets/js/install.js?v=7', './assets/js/connection.js?v=7'
 ];
 const urls=new Set(ASSETS.map(path=>new URL(path,self.registration.scope).href));

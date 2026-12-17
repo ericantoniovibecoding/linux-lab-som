@@ -27,14 +27,14 @@ Linux Lab es una herramienta de estudio para la UT4 de **Sistemas Operativos Mon
 ## Tu primera misión
 
 1. Al abrir Linux Lab verás directamente los 24 niveles. Pulsa **Empezar nivel 1** para abrir *Primer contacto*. La primera misión te pide averiguar tu nombre de usuario.
-2. Escribe `whoami` en la terminal y pulsa **Intro** o **Ejecutar**. Verás `alumno` y la marca de misión completada.
+2. Busca la orden adecuada, escríbela en la terminal y pulsa **Intro** o **Ejecutar**. Si es correcta, verás la marca de misión completada.
 3. Elige la siguiente tarea. Al completar todas las misiones del nivel se desbloquea el siguiente.
 
 | Si quieres… | Usa |
 | --- | --- |
 | Retomar el curso o repasar | Pulsa **Continuar nivel** para retomar la primera misión pendiente o elige un nivel desbloqueado en la lista. |
-| Resolver una duda | **Pista** muestra una orientación. **Ver orden** escribe una solución en la terminal para que puedas probarla. |
-| Consultar una orden | Pulsa **Guía de comandos** o **F2** para buscar una orden sin salir de la misión. En móvil, pulsa **Guía**. |
+| Resolver una duda | **Pista** muestra una orientación si la necesitas; las órdenes se escriben por tu cuenta. |
+| Consultar una orden | Pulsa **Guía de comandos** o **F2** para abrir la referencia en otra pestaña sin perder la misión. En móvil, pulsa **Guía**. |
 | Probar comandos sin cambiar tu puntuación | **Práctica libre**. En móvil, abre **Más → Práctica libre**. |
 | Ampliar la terminal | **Pantalla completa** mantiene la misión, la pista y el progreso a la vista. Pulsa **Esc** o el mismo botón para salir. |
 
@@ -42,21 +42,20 @@ En pantallas pequeñas, alterna entre **Terminal** y **Misiones**. El teclado au
 
 ## Guía rápida de comandos
 
-Escribe una orden o describe lo que quieres hacer. Por ejemplo, **ver archivos ocultos** muestra primero `ls -a` y `ls -la`. Si escribes **dónde estoy**, aparece `pwd`. La búsqueda funciona sin conexión, admite sinónimos y no distingue tildes.
+La guía se abre en una pestaña independiente y empieza con un índice sin órdenes sugeridas. Escribe una orden o describe lo que quieres hacer. La búsqueda funciona sin conexión, admite sinónimos y no distingue tildes.
 
-- **Sugerencias** destaca comandos del tema del nivel. Las sugerencias se mantienen al cambiar de misión.
+- **Índice** permite buscar o elegir una categoría, sin sugerencias basadas en el nivel o en la misión actual.
 - **Categorías** agrupa las 128 referencias en 10 temas. Las flechas permiten pasar de una página a otra, con un máximo de seis resultados por página.
-- **Favoritos** reúne los comandos que marcas con la estrella. **Recientes** muestra los últimos 12 que hayas copiado o insertado. Ambas listas se guardan en este navegador.
-- **Insertar** prepara la orden en la terminal y vuelve a tu misión. Si hay texto escrito, te pregunta antes de sustituirlo. Solo se ejecuta al pulsar **Intro** o **Ejecutar**. Desde la lista de niveles o la [guía independiente](https://ericantoniovibecoding.github.io/linux-lab-som/guia.html), abre la práctica libre.
-- **Copiar** envía la orden al portapapeles. Para consultar la guía por separado, pulsa **Otra pestaña**.
+- **Favoritos** reúne los comandos que marcas con la estrella. **Recientes** muestra los últimos 12 que hayas copiado. Ambas listas se guardan en este navegador.
+- **Copiar** envía la orden al portapapeles solo cuando lo solicitas. La guía no rellena ni ejecuta órdenes en el laboratorio.
 
 <details>
 <summary><strong>Atajos de teclado</strong></summary>
 
 | Tecla | Acción |
 | --- | --- |
-| F2 / Esc | Abrir la guía o cerrarla sin perder la misión. |
-| ↓ y luego Intro en la guía | Seleccionar el primer resultado e insertarlo en la terminal. |
+| F2 | Abrir la guía en otra pestaña sin perder la misión. |
+| ↓ y luego Intro en la guía | Seleccionar un resultado y copiarlo al portapapeles. |
 | Intro en la terminal | Ejecutar la orden escrita. |
 | Tab | Completar una orden o un nombre de archivo. |
 | ↑ / ↓ | Recorrer el historial de la sesión. |
