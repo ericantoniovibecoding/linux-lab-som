@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 16 16" shape-rendering="crispEdges">
   <title>Linux Lab</title>
-  <rect x="0" y="1" width="16" height="14" fill="#080808"/>
-  <rect x="1" y="2" width="14" height="2" fill="#0000cc"/>
-  <rect x="12" y="2" width="2" height="1" fill="#fff"/>
-  <rect x="1" y="5" width="14" height="9" fill="#fff"/>
-  <path fill="#080808" d="M3 7h2v1h1v1h1v1H6v1H5v1H3v-1h1v-1h1V9H4V8H3z"/>
-  <path fill="#0000cc" d="M8 11h5v1H8z"/>
+  <rect x="0" y="1" width="16" height="14" fill="#26343b"/>
+  <rect x="1" y="2" width="14" height="2" fill="#75aaa2"/>
+  <rect x="12" y="2" width="2" height="1" fill="#edf2f2"/>
+  <rect x="1" y="5" width="14" height="9" fill="#d9e3e3"/>
+  <path fill="#26343b" d="M3 7h2v1h1v1h1v1H6v1H5v1H3v-1h1v-1h1V9H4V8H3z"/>
+  <path fill="#397f79" d="M8 11h5v1H8z"/>
 </svg>
