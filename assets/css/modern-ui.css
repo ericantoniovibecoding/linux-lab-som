@@ -265,3 +265,129 @@ dialog::backdrop, #nanoOverlay { background: #17203366; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* Controles unificados con el tema CMD de horario-SMR-2026-27. */
+:root {
+  color-scheme: dark;
+  --control-bg: #1a1a1a;
+  --control-hover: #303030;
+  --control-border: #444;
+  --control-text: #e7e7e7;
+}
+button, input, select, textarea {
+  color: var(--control-text);
+  font: inherit;
+  border-radius: 0;
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 8px 13px;
+  border: 1px solid var(--control-border);
+  background: var(--control-bg);
+  color: var(--control-text);
+  box-shadow: none;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, color .18s ease, transform .15s ease;
+}
+button:where(:hover:not(:disabled)) {
+  color: #fff;
+  background: var(--control-hover);
+  border-color: #666;
+}
+button:where(:active:not(:disabled)) { transform: scale(.97); }
+button:disabled { opacity: .48; cursor: default; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid #a7a7a7;
+  outline-offset: 3px;
+  box-shadow: 0 0 12px #ffffff22;
+}
+input, select, textarea {
+  min-height: 36px;
+  padding: 7px 9px;
+  border: 1px solid #444;
+  background: #111;
+  color: #e7e7e7;
+}
+input::placeholder, textarea::placeholder { color: #888; }
+.link, button.link, .missiontitle {
+  min-height: 34px;
+  padding: 5px 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #b7b7b7;
+  text-decoration: none;
+  box-shadow: none;
+}
+.link:hover, button.link:hover, .missiontitle:hover {
+  color: #eee;
+  background: #252525;
+  border-color: #444;
+}
+.links { gap: 4px 8px; }
+.links > :not([hidden]) ~ *::before { display: none; }
+.topbar .links .link[aria-pressed=true],
+.touch-tabs [aria-pressed=true],
+.touch-nav [aria-current=page] {
+  color: #eee;
+  background: #252525;
+  border-color: #555;
+}
+#continueBtn, #runBtn, #fullscreenNext, #touchNext,
+.navbuttons button, .nano-actions button,
+.missionbody button, .taskpanel > button,
+.termbar button:not(.link), .touch-nav button {
+  min-height: 38px;
+  padding: 8px 13px;
+  border: 1px solid #4a4a4a;
+  border-radius: 0;
+  color: #e7e7e7;
+  background: #1a1a1a;
+  box-shadow: none;
+  font-weight: 500;
+}
+#continueBtn:hover, #runBtn:hover, #fullscreenNext:hover, #touchNext:hover,
+.navbuttons button:hover, .nano-actions button:hover,
+.missionbody button:hover, .taskpanel > button:hover,
+.termbar button:not(.link):hover, .touch-nav button:hover {
+  color: #fff;
+  background: #303030;
+  border-color: #777;
+}
+.level-card .card-action {
+  border-radius: 0;
+  color: #d3d3d3;
+  background: #151515;
+}
+.level-card:enabled:hover .card-action { color: #fff; background: #252525; }
+.touch-nav { background: #101010; border-color: #363636; box-shadow: 0 -4px 16px #0005; }
+.touch-nav button, .touch-nav a { color: #b7b7b7; background: transparent; }
+.touch-nav [aria-current=page] { color: #eee; background: #252525; }
+dialog, #nanoOverlay section {
+  color: #e7e7e7;
+  background: #101010;
+  border: 1px solid #555;
+  border-radius: 0;
+  box-shadow: 0 18px 55px #0009;
+}
+dialog::backdrop, #nanoOverlay { background: #000b; }
+#aboutDialog > .section-heading, #guideDialog .guide-heading {
+  color: #e7e7e7;
+  background: #171717;
+  border-radius: 0;
+}
+#aboutDialog > .section-heading h2, #guideDialog .guide-heading h2 { color: #e7e7e7; }
+@media (max-width: 850px) {
+  .touch-nav { background: #101010; border-top-color: #363636; }
+  .touch-nav button, .touch-nav a { color: #b7b7b7; background: transparent; }
+  .touch-nav [aria-current=page] { color: #eee; background: #252525; }
+}
+@media (prefers-reduced-motion: reduce) {
+  button, .link, .missiontitle { transition: none !important; }
+  button:active { transform: none !important; }
+}
