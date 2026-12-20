@@ -235,7 +235,7 @@ body{background:linear-gradient(145deg,#2c3238 0%,#252a2f 58%,#22272c 100%)!impo
 .shell{background:transparent}
 .topbar{border-bottom-color:#515b64}
 .topbar h1,.topbar .brand{color:#f0f3f5}
-.stats>div,.level-card,.#homeScreen{background:#30363c}
+.stats>div,.level-card{background:#30363c}
 .stats>div,.level-card{border-color:#515b64}
 #terminalPane,.taskpanel,.about-panel,.guide-results,.guide-index{
   background:#30363c!important;border-color:#59646d!important;color:#edf0f2
