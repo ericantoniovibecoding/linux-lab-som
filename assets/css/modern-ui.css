@@ -207,3 +207,94 @@ dialog::backdrop,#nanoOverlay{background:#000b}
   button:active{transform:none!important}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important}
 }
+
+
+/* Paleta grafito: superficies grises y terminal azul petróleo. */
+:root{
+  color-scheme:dark;
+  color:#edf0f2;
+  background:#252a2f;
+  --bg:#252a2f;
+  --panel:#30363c;
+  --paper:#383f46;
+  --ink:#edf0f2;
+  --muted:#b7c0c7;
+  --line:#59636c;
+  --accent:#8ebbb5;
+  --accent-soft:#354a4c;
+  --accent-line:#648c88;
+  --link:#a9d2cc;
+  --hover:#e3f3f0;
+  --rule:#505a62;
+  --edge:#5a656e;
+  --surface:#343b42;
+  --heading:#3a4249;
+}
+html,body{background:#252a2f!important;color:#edf0f2}
+body{background:linear-gradient(145deg,#2c3238 0%,#252a2f 58%,#22272c 100%)!important}
+.shell{background:transparent}
+.topbar{border-bottom-color:#515b64}
+.topbar h1,.topbar .brand{color:#f0f3f5}
+.stats>div,.level-card,.#homeScreen{background:#30363c}
+.stats>div,.level-card{border-color:#515b64}
+#terminalPane,.taskpanel,.about-panel,.guide-results,.guide-index{
+  background:#30363c!important;border-color:#59646d!important;color:#edf0f2
+}
+.mission{background:#343b42;border-color:#59646d}
+.mission.selected{background:#3d4b4d;box-shadow:inset 3px 0 #83b9b0}
+.mission:not(.selected):hover{background:#414a51}
+.guide-page #commandGuide{
+  background:#30363c!important;
+  color:#edf0f2!important;
+  border:1px solid #59646d!important;
+  border-radius:3px;
+  box-shadow:none!important;
+}
+.guide-page .guide-index{
+  background:#353d44!important;
+  border:1px solid #59646d!important;
+}
+.guide-page .guide-results{
+  background:#30363c!important;
+  border:1px solid #59646d!important;
+}
+.guide-page .guide-pager{background:#3b444c!important;color:#edf0f2}
+.guide-page .ref,.guide-page .guide-empty{
+  background:#30363c!important;border-color:#505b64!important;color:#edf0f2
+}
+.guide-page .ref:hover,.guide-page .ref:focus-within{background:#3d484f!important}
+.guide-page .guide-description code{color:#b9ddd7}
+.guide-page .guide-index .link{color:#c3d0d5}
+.guide-page .guide-index .link[aria-pressed=true]{background:#435452!important;color:#f2fbf9!important}
+.guide-page .guide-index .link:hover{background:#465158!important;color:#fff}
+.guide-page .guide-search input,.guide-page input,.guide-page select,.guide-page textarea{
+  background:#20272d!important;color:#edf0f2!important;border-color:#64717a!important
+}
+.guide-page .guide-note{border-color:#59646d;color:#c3ccd2}
+.guide-page .guide-star{color:#b9d8d2}
+.guide-page .guide-star:hover{background:#465158}
+.guide-page .topbar .links .link{color:#c5d5d9}
+.guide-page .project-footer{border-color:#59646d}
+.terminal{
+  background:#142b36!important;
+  border:1px solid #52717a!important;
+  box-shadow:0 5px 18px #101a2080!important;
+}
+.termbar{
+  background:#294753!important;
+  color:#e4f0f1!important;
+  border-bottom:1px solid #52717a!important;
+}
+.termbar .link{color:#b8d9d4!important}
+.termcontent{background:#142b36!important;color:#e3eff1!important}
+.termcontent .prompt{color:#83c9b8!important}
+.termcontent .good,.termcontent .status{color:#a7d8a8!important}
+.termcontent .error{color:#f0a6a6!important}
+#cmd{color:#f0f6f7!important;caret-color:#83c9b8!important}
+.terminal-info{color:#bdcbd0!important}
+.levelcount{background:#3b454c!important;color:#e3ecef!important;border-color:#596a73!important}
+#nanoText{background:#142b36!important;color:#e3eff1!important}
+@media(max-width:850px){
+  .guide-page #commandGuide{background:#30363c!important}
+  .guide-page .guide-index{background:#353d44!important}
+}
